@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Home | Ethics Simulator</title>
+  <meta name="description" content="IS 201 Technology and Society Ethics Simulator: Generative AI in Universities.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600&family=Public+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/config.js" defer></script>
+  <script src="js/common.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="brand"><span data-site="simulatorTitle">Ethics Simulator</span> <small>by <span data-site="groupName">our group</span></small></div>
+    <nav class="tabs" aria-label="Pages">
+      <a href="index.html" aria-current="page">Home</a>
+      <a href="simulator.html">Simulator</a>
+      <a href="model.html">How the model works</a>
+      <a href="references.html">References</a>
+    </nav>
+  </header>
+
+  <main id="main" class="sheet">
+
+    <aside class="guide">
+      <strong>How to use this page (team only)</strong>
+      <ul>
+        <li><strong>Yellow boxes like this</strong> are guide notes. They disappear when <code>showGuides</code> is set to <code>false</code> in <code>js/config.js</code>.</li>
+        <li><span class="ph">[Highlighted text]</span> is a placeholder: replace it.</li>
+        <li>Dashed boxes are <strong>examples from Pao's topic draft</strong> ("The AI Registrar"). Rewrite them for the final topic; keep the structure.</li>
+        <li>Rubric for this page: part of <em>Ethical reasoning (30%)</em> and <em>Presentation (15%)</em>. Course checklist: group name and members, scenario overview, embedded video.</li>
+      </ul>
+    </aside>
+
+    <!-- ============ HERO ============ -->
+    <section class="hero" aria-labelledby="title">
+      <div>
+        <h1 id="title" data-site="simulatorTitle">Ethics Simulator</h1>
+        <div class="example">
+          <span class="example-tag">Example from Pao's draft (replace)</span>
+          <p class="lead">An open university wants a generative AI system to draft decisions on enrollment holds, clearances, and graduation eligibility. You decide how it is governed, and the simulator shows who gains and who loses.</p>
+        </div>
+        <aside class="guide">
+          <strong>Guide: the one-sentence pitch</strong>
+          <ul>
+            <li>Can a visitor tell in 10 seconds <em>what system</em> is being decided, <em>who decides</em>, and <em>who is affected</em>?</li>
+            <li>Frame: "<em>[Who] wants to use [system] for [task]. You decide [the key choices], and the simulator shows [what it measures].</em>"</li>
+            <li>No verdicts here ("AI is bad"). The page introduces the case; the simulator shows the trade-offs.</li>
+          </ul>
+        </aside>
+        <div class="actions">
+          <a class="btn" href="simulator.html">Open the simulator</a>
+          <a class="btn btn-ghost" href="model.html">See how the model works</a>
+        </div>
+      </div>
+
+      <div class="case-card">
+        <h2>Case file</h2>
+        <dl>
+          <dt>Scenario</dt><dd>04: Generative AI in Universities</dd>
+          <dt>Group</dt><dd data-site="groupName">Maa Kheru</dd>
+          <dt>Course</dt><dd>IS 201, Master of Information Systems, UP Open University</dd>
+          <dt>Faculty</dt><dd>Dr. Reinald Adrian Pugoy</dd>
+        </dl>
+        <h2 style="margin-top:1rem">Members</h2>
+        <ul class="members">
+          <li>Ma. Alicia Bautista</li>
+          <li>Ivan Linor T. Bueno</li>
+          <li>Carll Ehvan D. Ilagan</li>
+          <li>James Martin L. Rafols</li>
+          <li>Bernard Paolo V. Secreto</li>
+        </ul>
+        <aside class="guide">
+          <strong>Guide</strong>
+          <ul>
+            <li>Names copied from the midterm title page (alphabetical by surname). Check spelling with each member, and remove anyone who doesn't take part in the final.</li>
+            <li>Group name is set in <code>js/config.js</code> so it shows on every page.</li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ============ VIDEO ============ -->
+    <section aria-labelledby="video-h">
+      <h2 id="video-h">Watch our presentation and demo</h2>
+      <div id="video" class="video"></div>
+      <aside class="guide">
+        <strong>Guide: the video (10&ndash;12 min)</strong>
+        <ul>
+          <li>Upload to YouTube as <strong>Public or Unlisted</strong> (Private will not play for the professor).</li>
+          <li>Copy the ID from the link (<code>youtu.be/<strong>AbC123xyz</strong></code>) into <code>youtubeId</code> in <code>js/config.js</code>.</li>
+          <li>Test the live GitHub link in a private/incognito window: does the video play?</li>
+          <li>Order required: scenario and why it matters, model walkthrough, demo with contrasting decisions, ethical insights and limitations. Every member on camera. See <em>TEAM KIT/VIDEO-STORYBOARD.md</em>.</li>
+        </ul>
+      </aside>
+    </section>
+
+    <!-- ============ SCENARIO OVERVIEW ============ -->
+    <section aria-labelledby="overview-h">
+      <h2 id="overview-h">Scenario overview</h2>
+
+      <h3>Context</h3>
+      <aside class="guide">
+        <strong>Guide questions</strong>
+        <ul>
+          <li>What is the system? Who deploys it, where, and why now?</li>
+          <li>What exactly does the generative AI do in it: read, draft, decide, recommend?</li>
+          <li>What is in scope and what is out of scope?</li>
+          <li>Length: about 80&ndash;120 words.</li>
+        </ul>
+      </aside>
+      <div class="example">
+        <span class="example-tag">Example from Pao's draft (replace)</span>
+        <p>An open university like UPOU is deploying an "AI Registrar," a generative AI system that reads student records and submitted documents (such as transfer credentials and clearance forms) and drafts decisions on enrollment holds, clearances, and graduation eligibility. The simulator focuses on how university administrators govern this system: how much the AI may decide on its own, how irregular records are handled, how students can appeal, how student data is stored, and how much computing power the system uses. Coursework grading and admissions are out of scope.</p>
+      </div>
+
+      <h3>Why it matters</h3>
+      <aside class="guide">
+        <strong>Guide questions (societal significance)</strong>
+        <ul>
+          <li>What is at stake for a real person if a decision goes wrong? Make it concrete (a delayed graduation, a lost scholarship).</li>
+          <li>Is this already happening? Name a real case, policy, or law, preferably Philippine (e.g., CHED memo, RA 10173), and cite it (Author, Year). Add it to the References page.</li>
+          <li>Which of the three required areas does this touch: equity, governance, sustainability?</li>
+        </ul>
+      </aside>
+      <div class="example">
+        <span class="example-tag">Example from Pao's draft (replace)</span>
+        <p>Registrar decisions decide whether a student can enroll, get cleared, or graduate on time, so one wrong automated decision can delay a student's plans. Most discussion of GenAI in universities is about cheating and AI detectors; the administrative side gets less attention, yet it touches fairness for students with irregular records, human oversight and appeals, student privacy under the Data Privacy Act of 2012, and the energy cost of running large models.</p>
+        <p><span class="ph">[Add a cited real-world example or statistic.]</span></p>
+      </div>
+
+      <h3>Who is affected</h3>
+      <aside class="guide">
+        <strong>Guide questions (stakeholders, 4+)</strong>
+        <ul>
+          <li>For each group: what do they <em>want</em>, and what do they <em>risk</em>?</li>
+          <li>Include a group that is easy to forget (the environment, students with unusual circumstances).</li>
+          <li>Check: does every stakeholder here appear in at least one "Who gains, who loses" line on the Simulator? If not, add it in <code>js/model.js</code>.</li>
+        </ul>
+      </aside>
+      <div class="example">
+        <span class="example-tag">Example from Pao's draft (replace)</span>
+        <ul class="stakeholders">
+          <li><strong>Students (general)</strong><span>Want fast evaluation of records and clearances. Risk wrong holds or delays with no clear explanation.</span></li>
+          <li><strong>Non-traditional students</strong><span>Transferees, returning and working students. Risk an automated system misreading records that don't follow the usual path.</span></li>
+          <li><strong>Faculty and academic advisers</strong><span>Want less repetitive paperwork. Risk becoming "rubber stamps" for AI-drafted decisions.</span></li>
+          <li><strong>Data Protection Officer</strong><span>Wants compliance with RA 10173. Risks legal liability if student records leak or are misused.</span></li>
+          <li><strong>University administration</strong><span>Wants faster service and lower costs. Risks reputational and legal harm from wrong decisions.</span></li>
+          <li><strong>Environment and local community</strong><span>Need responsible energy use. Carry the energy and carbon cost of large models.</span></li>
+        </ul>
+      </div>
+
+      <h3>The central trade-off</h3>
+      <aside class="guide">
+        <strong>Guide: one sentence</strong>
+        <p>"If <em>[decision]</em>, then <em>[value]</em> improves for <em>[group]</em>, but <em>[value]</em> gets worse for <em>[group]</em>, because <em>[reason]</em>."</p>
+      </aside>
+      <div class="example">
+        <span class="example-tag">Example from Pao's draft (replace)</span>
+        <p>If the university lets the AI issue registrar decisions automatically and runs the same process for every record, processing speed improves dramatically for the registrar's office and for students with regular records, but procedural fairness becomes harder for transferees, returning students, and working students, because their records do not fit the pattern the system expects, and automated holds strip away human context before a decision is applied.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>IS 201 final project by <span data-site="groupName">our group</span>. This simulator illustrates ethical trade-offs; it does not predict real outcomes, and all scores are hypothetical.</p>
+  </footer>
+</body>
+</html>
