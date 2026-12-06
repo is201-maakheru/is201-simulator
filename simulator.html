@@ -1,111 +1,74 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Simulator | Ethics Simulator</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600&family=Public+Sans:wght@400;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css">
-  <script src="js/config.js" defer></script>
-  <script src="js/model.js" defer></script>
-  <script src="js/common.js" defer></script>
-  <script src="js/simulator.js" defer></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grading Policy Simulator</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
 </head>
 <body>
-  <a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="wrap">
+  <a class="brand" href="index.html"><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="11.5" fill="none" stroke="#d1112b" stroke-width="2.6"/><text x="14" y="19.5" text-anchor="middle" font-size="16" font-weight="800" fill="#d1112b" font-family="Libre Franklin,system-ui,sans-serif">?</text></svg><span class="bt">Who Grades <span>the Grade?</span></span></a>
+  <nav class="pages" aria-label="Pages">
+    <a href="index.html">Home</a>
+    <a href="simulator.html" aria-current="page">Simulator</a>
+    <a href="model.html">How the Model Works</a>
+    <a href="references.html">References, AI Use &amp; Contributions</a>
+  </nav>
+</div></header>
+<main>
+<section class="night pagehead compact"><div class="wrap">
+  <h1>Set a grading policy</h1>
+  <p class="lede">Choose an option for each decision. The score sheet updates at once, and the explanations below say what drove the scores, who gains and who loses, and what the policy gives up.</p>
+  <p class="notice">All scores are hypothetical calibration values on a 0–100 scale where higher is always better. The scores illustrate trade-offs under one plausible weighting scheme; different weights could lead to different conclusions, and the scores do not predict real outcomes.</p>
+</div></section>
 
-  <header class="site-header">
-    <div class="brand"><span data-site="simulatorTitle">Ethics Simulator</span> <small>by <span data-site="groupName">our group</span></small></div>
-    <nav class="tabs" aria-label="Pages">
-      <a href="index.html">Home</a>
-      <a href="simulator.html" aria-current="page">Simulator</a>
-      <a href="model.html">How the model works</a>
-      <a href="references.html">References</a>
-    </nav>
-  </header>
-
-  <main id="main" class="sheet">
-    <h1>Simulator</h1>
-    <p class="lead">Choose how the university governs the system. Every score updates as soon as you change a decision.</p>
-    <p class="notice">All scores are hypothetical. They illustrate ethical trade-offs and do not predict real outcomes. Each score starts at 50 and moves according to the rules on <a href="model.html">How the model works</a>.</p>
-
-    <aside class="guide">
-      <strong>Guide: this page is built from <code>js/model.js</code></strong>
-      <ul>
-        <li>You don't edit this HTML. Change variables, options, scores, and explanations in <code>js/model.js</code>.</li>
-        <li>Rubric: <em>Functionality and usability (25%)</em>. Check: 5+ variables with 2+ real options each; 5+ distinct indicators covering equity, governance, sustainability; scores update automatically; several variables affect the same indicator; no option is simply right or wrong.</li>
-        <li><strong>Test before submitting:</strong> click every option once. Try the three example setups. Does the trade-off sentence make sense each time? Does every "who gains / who loses" line name a real stakeholder from the Home page?</li>
-        <li>For the video demo, use "Pin this setup to compare", then switch to a contrasting setup to show how outcomes differ.</li>
-      </ul>
+<section class="band"><div class="wrap">
+  <div class="presets" id="presets" aria-label="Example policies"></div>
+  <div class="mini" id="mini" aria-hidden="true"></div>
+  <div class="sim">
+    <form id="decisions" aria-label="Policy decisions" onsubmit="return false"></form>
+    <aside class="sheet" aria-live="polite">
+      <div class="sheet-head"><h2>Score sheet</h2><span>0–100 · higher is better</span></div>
+      <div class="pinrow"><button type="button" id="pin" class="pinbtn">Pin this setup to compare</button><button type="button" id="unpin" class="pinbtn ghost" hidden>Clear pin</button></div>
+      <div id="pinbox" class="pinbox" hidden></div>
+      <div id="scores"></div>
+      <p class="legend"><b></b>Orange mark: the same policy graded without AI (same rubric, human only)</p>
     </aside>
+  </div>
 
-    <div class="presets" id="presets"></div>
-
-    <div class="sim">
-      <section aria-labelledby="dec-h">
-        <h2 id="dec-h">Decisions</h2>
-        <aside class="guide">
-          <strong>Guide questions for each decision</strong>
-          <ul>
-            <li>Is the question something a real decision-maker (registrar, DPO, administration) would actually decide?</li>
-            <li>Is every option defensible by someone? If one option is obviously evil, rework it.</li>
-            <li>Plain words: could a first-year student understand each option without a glossary?</li>
-          </ul>
-        </aside>
-        <form id="decisions" onsubmit="return false"></form>
-      </section>
-
-      <section class="results" aria-labelledby="res-h">
-        <div class="results-head">
-          <h2 id="res-h">Consequences</h2>
-          <label><input type="checkbox" id="show-math"> Show the math</label>
-        </div>
-        <div id="indicators"></div>
-        <div class="compare">
-          <button type="button" class="btn btn-ghost" id="pin">Pin this setup to compare</button>
-          <span id="pin-status" aria-live="polite"></span>
-        </div>
-        <div class="tradeoff" id="tradeoff" aria-live="polite"></div>
-        <aside class="guide">
-          <strong>Guide questions for the indicators</strong>
-          <ul>
-            <li>Does each indicator measure a <em>different</em> consequence? (Two indicators that always move together count as one.)</li>
-            <li>Is "higher means" clear for each? Turn on "Show the math" to check.</li>
-            <li>Do the three required areas each have an indicator: equity, governance, sustainability?</li>
-          </ul>
-        </aside>
-      </section>
+  <section class="explain" aria-live="polite">
+    <div class="xcard">
+      <h2>What drove these scores</h2>
+      <ul id="why"></ul>
     </div>
-
-    <section aria-labelledby="why-h">
-      <div class="explain-grid">
-        <div>
-          <h2 id="why-h">Why the scores changed</h2>
-          <ul id="why"></ul>
-        </div>
-        <div class="gl">
-          <h2>Who gains, who loses</h2>
-          <h3>Gains</h3>
-          <ul id="gains"></ul>
-          <h3>Loses</h3>
-          <ul id="loses"></ul>
-        </div>
+    <div>
+      <div class="xcard">
+        <h2>Who gains and who loses</h2>
+        <p style="color:var(--soft);font-size:14px;margin-top:0">Compared with the same policy graded without AI. For readability, a change of 10 points or more is called a gain or a loss; this is a presentation threshold, not a moral one.</p>
+        <ul id="who"></ul>
       </div>
-      <aside class="guide">
-        <strong>Guide questions for the explanations (ethical reasoning, 30%)</strong>
-        <ul>
-          <li>Does each "why" sentence explain the <em>mechanism</em>, not just repeat the score?</li>
-          <li>Does each loser have a name (a stakeholder group), not just "some people"?</li>
-          <li>Purple lines are interactions: does the sentence say why the two decisions matter <em>together</em>?</li>
-        </ul>
-      </aside>
-    </section>
-  </main>
+      <div class="xcard" style="margin-top:16px">
+        <h2>What this policy gives up</h2>
+        <p id="trade" style="margin:0"></p>
+      </div>
+    </div>
+    <div class="xcard wide">
+      <details>
+        <summary>See the full calculation</summary>
+        <div class="scroll"><table id="calc"></table></div>
+        <p style="font-size:14px;color:var(--soft)">Every indicator starts at 50. Each row adds its effects. Each indicator's score is capped at 0–100; indicators are never added together. Full rule justifications are on <a href="model.html">How the Model Works</a>.</p>
+      </details>
+    </div>
+  </section>
+</div></section>
+</main>
 
-  <footer class="site-footer">
-    <p>IS 201 final project by <span data-site="groupName">our group</span>. This simulator illustrates ethical trade-offs; it does not predict real outcomes, and all scores are hypothetical.</p>
-  </footer>
+<footer class="site"><div class="wrap"><span>Ma'a Kheru · IS 201 Computer Ethics · Final Group Project</span><span>Scores are hypothetical and illustrate trade-offs; they do not predict real outcomes.</span></div></footer>
+<script src="data.js"></script>
+<script src="model.js"></script>
+<script src="sim.js"></script>
 </body>
 </html>

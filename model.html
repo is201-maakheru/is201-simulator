@@ -1,143 +1,189 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>How the Model Works | Ethics Simulator</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600&family=Public+Sans:wght@400;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css">
-  <script src="js/config.js" defer></script>
-  <script src="js/model.js" defer></script>
-  <script src="js/common.js" defer></script>
-  <script src="js/model-page.js" defer></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How the Model Works</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
 </head>
 <body>
-  <a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="wrap">
+  <a class="brand" href="index.html"><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="11.5" fill="none" stroke="#d1112b" stroke-width="2.6"/><text x="14" y="19.5" text-anchor="middle" font-size="16" font-weight="800" fill="#d1112b" font-family="Libre Franklin,system-ui,sans-serif">?</text></svg><span class="bt">Who Grades <span>the Grade?</span></span></a>
+  <nav class="pages" aria-label="Pages">
+    <a href="index.html">Home</a>
+    <a href="simulator.html">Simulator</a>
+    <a href="model.html" aria-current="page">How the Model Works</a>
+    <a href="references.html">References, AI Use &amp; Contributions</a>
+  </nav>
+</div></header>
+<main>
+<section class="night pagehead"><div class="wrap">
+  <h1>How the Model Works</h1>
+  <p class="lede">Every score comes from fixed IF / THEN / BECAUSE rules. This page shows each rule, the evidence or reasoning behind it, how its size was set, the course concepts it applies, and what the whole model leaves out.</p>
+  <p class="notice">Draft for Ma'a Kheru review. All weights are draft calibration values prepared with generative-AI assistance and require group approval.</p>
+  <nav class="toc" aria-label="On this page" style="margin-top:20px">
+    <a href="#background">Background</a><a href="#calc">Calculation</a><a href="#indicators">Indicators</a><a href="#weights">How weights were set</a><a href="#rules">Main rules</a><a href="#interactions">Interactions</a><a href="#concepts">Course concepts</a><a href="#testing">Testing</a><a href="#evidence">Evidence classes</a><a href="#limits">Assumptions and limitations</a>
+  </nav>
+</div></section>
+<section class="band" style="padding-bottom:0"><div class="wrap"><div class="textcard">
+  <h2 id="background" style="margin-top:0">Background: the evidence behind the scenario</h2>
+  <p class="lede">A hypothetical Philippine university is deciding whether generative AI tools such as ChatGPT may help grade essays and written assignments. Its choices go well beyond "AI or no AI": how much judgement AI gets, who checks it, what students are told, whether they can appeal, how clearly good work is defined, how student work reaches the AI, and how fast AI grading spreads.</p>
+  <div class="grid2">
+    <div>
+      <h3>The promise: time back for teaching</h3>
+      <p>Instructors in large classes spend many hours marking, and AI can draft feedback or propose a grade in seconds. Early studies report real savings in specific workflows. In one introductory computer science course of 166 students, course staff using an LLM-assisted grader took about 40% less total grading time than when grading in Gradescope, with accepted regrade requests rising only from 0.1% to 0.5% (Apillanes et al., 2026). In an undergraduate chemistry laboratory course, teaching assistants self-reported spending two to three fewer hours a week grading lab reports, though not in-lab work (Abiad et al., 2025). These studies come from particular subjects, tools and levels of human review, so they show that relief is possible, not how much a given university will gain.</p>
+      <h3>The caution: grades that may not match the work</h3>
+      <p>The same research shows limits. In one university study, ChatGPT 3.5 matched the teacher's final grade on 29.7% of 463 exam responses, and avoided extreme scores (Flod&eacute;n, 2025). Grading 186 psychology essays, ChatGPT scored differently from eight instructors even with a shared, detailed rubric (Wetzler et al., 2025). For students writing in a second language, results varied by model when LLMs scored English-language-learner essays (Pack et al., 2024), and GPT-4o showed race/ethnicity-related score differences in one learner corpus (Yamashita, 2025). These findings support caution about unsupervised AI grading; they do not prove that every AI-assisted grading workflow is inaccurate.</p>
+    </div>
+    <div>
+      <h3>Why it matters in a Philippine university</h3>
+      <p>Grades shape scholarships, academic standing, graduation and later opportunities, so a grading error is not a small technical fault. In universities where English is a medium of instruction, many students write in a second or third language. Identifiable student essays can contain personal data and therefore require appropriate safeguards. Under the Data Privacy Act of 2012 (RA 10173), the university remains accountable for how that data is processed, including by outside AI services. The National Privacy Commission's 2024 advisory on AI asks controllers to be transparent about AI processing (Sec. 2(A)) and, for automated decisions that pose a significant risk, to allow meaningful human intervention and a way to contest them (Sec. 2(B)(2)(a)) (National Privacy Commission [NPC], 2024).</p>
+      <h3>Governance and sustainability</h3>
+      <p>Guidance on AI in education asks institutions to validate generative AI systems before relying on them (Miao &amp; Holmes, 2023), and the U.S. AI risk management framework, a voluntary framework, recommends that bias risks be evaluated, documented and monitored after deployment (National Institute of Standards and Technology, 2023). AI grading requires inference activity with an energy cost; total impact depends on model, workflow, volume, infrastructure, and the number of requests (Luccioni et al., 2024). How widely and how quickly a university rolls out AI grading therefore matters for fairness and for the environment.</p>
+      <h3>The question this simulator asks</h3>
+      <p>How much of grading can AI do before no one can answer for the grade, and what do safeguards cost? Letting AI do more of the grading saves the most time but leaves fewer people answering for each grade; adding checks, explanations and appeals protects students but uses up the time AI saved. The simulator lets you try combinations and see where each one places the burden. In the tested model, no single option switch improves every indicator at once. The simulator illustrates these trade-offs; it does not predict what will happen at any real university. Full sources are on the <a href="references.html">References</a> page.</p>
+    </div>
+  </div>
+</div></div></section>
+<section class="band"><div class="wrap"><div class="textcard">
+  <h2 id="calc" style="margin-top:0">1. How a score is calculated</h2>
+  <p>Every indicator starts at <strong>50</strong>, a neutral midpoint. We chose this because it leaves room for both harms and benefits to show (a privacy harm of −20 from a start of 0 would simply be capped and hidden), because 50 reads as "neither good nor bad" on a 0–100 scale, and because the exact starting point does not change any comparison: every policy starts from the same place. Each selected option adds or subtracts points. An <strong>interaction rule</strong> adds more only when two particular choices meet. Each indicator's score is capped at 0–100, and <strong>higher is always better</strong>: for staff workload and administrative burden, a high score means lower burden; for environmental sustainability, a high score means more proportionate computing use.</p>
+  <p>Some decisions do not always apply. When grading is human only, the five AI-specific decisions (verification, transparency, appeal, data route, rollout) are switched off, because there is no AI to check, disclose, appeal, send data to or roll out. Under AI feedback only, verification and appeal are switched off, because no AI grade exists. The rubric always applies, because it shapes human grading too.</p>
+  <h3>Worked example</h3>
+  <p>Policy A is the "Assisted-review configuration" preset. Policy B removes verification; Policy C also switches to general criteria; Policy D then lets AI grade automatically. The table is calculated live from the same rules the simulator uses.</p>
+  <div class="scroll"><table id="worked"></table></div>
+  <p id="workednote"></p>
 
-  <header class="site-header">
-    <div class="brand"><span data-site="simulatorTitle">Ethics Simulator</span> <small>by <span data-site="groupName">our group</span></small></div>
-    <nav class="tabs" aria-label="Pages">
-      <a href="index.html">Home</a>
-      <a href="simulator.html">Simulator</a>
-      <a href="model.html" aria-current="page">How the model works</a>
-      <a href="references.html">References</a>
-    </nav>
-  </header>
+  <h2 id="indicators">2. The seven indicators</h2>
+  <p>Each definition says what the indicator measures. Environmental sustainability is scored as proportionality of AI use: a directional indicator, not an emissions estimate.</p>
+  <div class="scroll"><table class="stack" id="indtable"></table></div>
+  <p style="font-size:14px;color:var(--soft)">Short forms in score tables and weight notes: Accuracy (Acc), Fairness (Fair) = fairness to diverse writers, Procedural (Proc), Governance accountability (Acct), Privacy (Priv), Workload (Work) = staff workload and administrative burden, Environment (Env).</p>
+  
+  <p>Reasons and notice belong to procedural fairness; responsibility and the authority to correct belong to governance accountability.</p>
+  <p>One policy can harm several of these at once; that is not double-counting, because each score answers a different question. Verification and appeal are decisions, not indicators: they are mechanisms that can raise several scores at once. An open appeal raises procedural fairness most (+15) and fairness to diverse writers a little (+5), on the reasoned assumption that, where error risks are unevenly distributed, accessible human appeals may partly reduce group-level unfairness. Why do verification, transparency and identity handling all touch governance accountability? Because of how it is defined above: verification supports documented responsibility, explanations let that responsibility be examined, and identity handling affects traceability during an appeal.</p>
 
-  <main id="main" class="sheet">
-    <h1>How the model works</h1>
-    <p class="lead">Every score comes from fixed rules: if a decision takes a value, an indicator moves by a set amount, for a stated reason. Nothing is generated by AI and nothing is hidden.</p>
+  <h2 id="weights">3. How the weights were set</h2>
+  <p>The numbers are <strong>calibration choices informed by the literature, not measured effects</strong>. <strong>The simulator encodes one plausible ethical weighting scheme. Different stakeholders could reasonably select different weight values and reach different policy conclusions.</strong> The values are coarse steps of 5 that express relative strength, not quantities: a −20 means "judged much more serious than a −5", not "four times as harmful". Adding effects within one indicator assumes those steps are comparable across rules, which is itself a modelling assumption. Each weight was set in three steps.</p>
+  <ol>
+    <li><strong>Direction first.</strong> Each + or − follows a source or a stated reason.</li>
+    <li><strong>Order within a decision.</strong> For staff workload and administrative burden: automatic (+15) &gt; AI suggests (+10) &gt; AI feedback (−5) &gt; human only (−15). For governance accountability, the ladder runs the other way. The two opposite ladders are the core dilemma.</li>
+    <li><strong>Size by severity.</strong> Sizes follow the course's consequence criteria (severity, likelihood, time horizon, reversibility) and the textbook's FMEA practice of rating regulatory-related effects as most severe.</li>
+  </ol>
+  <div class="scroll"><table>
+    <thead><tr><th>Size</th><th>Meaning</th><th>Example</th></tr></thead>
+    <tbody>
+      <tr><td class="num">0</td><td>No plausible way the choice affects the indicator</td><td>Rollout on Accuracy</td></tr>
+      <tr><td class="num">±5</td><td>Minor, easy to reverse, easy to notice</td><td>Disclose AI use: Procedural +5</td></tr>
+      <tr><td class="num">±10</td><td>Clear effect, can go unnoticed for a while, or reaches many people</td><td>Every grade checked: Accuracy +10</td></tr>
+      <tr><td class="num">±15</td><td>Serious and hard to reverse, or a right such as explanation or contest</td><td>Open appeal: Procedural +15</td></tr>
+      <tr><td class="num">±20</td><td>A privacy or AI-governance duty engaged, effectively irreversible, at scale</td><td>Named work to public AI: Privacy −20</td></tr>
+    </tbody>
+  </table></div>
+  <p><strong>Evidence limit.</strong> A weight backed only by reasoning stays within ±10, and an assumption within ±5. Eight values are named exceptions the group must approve: Human only Workload −15 and AI grades automatically Workload +15 (the load or relief recurs every term in every course); AI grades automatically Governance accountability −15 (no person decides the grade, which is hard to repair after grades are issued); and five rows connected to privacy and AI-governance duties: Full explanation +15, No appeal −15, Open appeal +15, Pseudonymized submissions Privacy +15, Named work to public AI −20. The group may instead reduce the automatic-grading −15 to −10, which also passes every test. The NPC advisory's explanation, human-intervention and contestability safeguards specifically address automated decisions with significant risk; in this simulator, these safeguards are also a policy choice for lower-stakes grading.</p>
+  <p><strong>Why privacy has the single largest value.</strong> Privacy −20 is one irreversible event: once named work is shared with a public tool, it cannot be taken back. Fairness harms arrive through several smaller rules (automatic grading, vague criteria, rollout without the bias audit, no appeal) that add up. Under High-automation configuration, fairness to diverse writers falls further (from 50 to 10) than privacy (from 50 to 20), so fairness is not weighted less overall; its harms are spread across more rules.</p>
+  <p><strong>Is human-only grading favoured from the start?</strong> Human-only grading is not treated as inherently more accurate or fair: it receives no Accuracy or Fairness bonus. It receives governance-accountability and privacy benefits because no AI provider takes part in the decision path, an environment benefit (+5) because no AI computing is used, and a large workload cost. Every indicator starts at a neutral 50 and every option, human-only included, then adds its own effects; human-only pays −15 in workload. Because every policy contains exactly one AI-involvement option, moving the zero point (for example, setting human-only to all zeros and shifting the other three options by the same amounts) moves every policy's score by the same amount. Every comparison between policies, and every explanation on the Simulator, stays the same; only the absolute levels move.</p>
+  <p><strong>Why this calibration scheme rather than another?</strong> We do not claim it is the best scheme. We claim it is stated, consistent and tested: every value follows the same direction, ordering and size rules; no option is free or dominant; and the model's main trade-off findings survive the sensitivity tests below, while fragile comparisons between presets are labelled as such. A group using the same sources and concepts could choose different weights and reach different conclusions about the fragile results. That is part of the point: the simulator illustrates ethical trade-offs, not empirical truth.</p>
+  <p><strong>Evidence tags.</strong> <span class="tag t-src">Sourced</span> means direct research supports the direction. <span class="tag t-mix">Mixed</span> means some of a rule's effects have direct research behind their direction and the rest are reasoned calibration; the card says which. <span class="tag t-rsn">Reasoned</span> means the direction is argued from the case, course concepts, law or governance guidance. Card text may say "Reasoned from law" or "Reasoned inference" to show what the reasoning rests on. Tags describe direction only; every size is group calibration.</p>
 
-    <aside class="guide">
-      <strong>Guide: this is the most graded page</strong>
-      <ul>
-        <li>Rubric: <em>Quality and justification of the model (30%)</em> + <em>Ethical reasoning and course concepts (30%)</em>.</li>
-        <li>For <strong>every</strong> rule, including the 4+ interactions, the course wants: what it does, the evidence or ethical reasoning, how its weight was set, the course concepts it applies, and any rule-specific assumption.</li>
-        <li>The tables below are drawn from <code>js/model.js</code>. Fill in the <code>rule</code> blocks there; all <span class="ph">[yellow]</span> text is still to do.</li>
-        <li>Course concepts must be <em>applied</em>, not just named. Bad: "Privacy." Good: "Privacy by design (Topic 6): deleting data after 30 days limits what can leak."</li>
-      </ul>
-    </aside>
+  <h2 id="rules">4. Main rules: one per option</h2>
+  <p>Read each card as IF the decision takes this option, THEN the indicators change as shown, BECAUSE of the stated reason.</p>
+  <div id="ruleslist"></div>
 
-    <!-- ============ HOW A SCORE IS CALCULATED ============ -->
-    <section aria-labelledby="calc-h">
-      <h2 id="calc-h">How a score is calculated</h2>
-      <p class="formula">Score = 50 + effects of your five decisions + effects of any interactions that are on, kept between 0 and 100</p>
-      <p>Every indicator starts at a neutral 50. Each decision adds or subtracts points, shown in the tables below. When two specific decisions are combined, an interaction adds extra points. On the Simulator, tick "Show the math" to see the sum for each score.</p>
-      <aside class="guide">
-        <strong>Guide questions: the scoring method</strong>
-        <ul>
-          <li>Why start at 50? (Neutral midpoint, so both good and bad effects show.) Keep or change, but say why.</li>
-          <li>What scale do the weights use? Example: small effect = 5, medium = 10&ndash;15, large = 20&ndash;30. Define "large" with evidence.</li>
-          <li>Are all indicators "higher is better"? Say so here.</li>
-        </ul>
-      </aside>
-    </section>
+  <h2 id="interactions">5. Interaction rules</h2>
+  <p>An interaction fires only when two choices meet, so one decision's effect depends on another's value. The model has five distinct interaction pairs and seven conditional branches; W3 and W4 each have a positive and a negative branch.</p>
+  <p><strong>How the pairs were chosen.</strong> A pair became an interaction only if one decision changes whether the other works, not merely adds to it, and the group could finish the sentence "A matters more when B is …, because …" with a source or a stated reason. Verification matters more when AI sets the grade with no instructor decision (W1); under AI suggests, the instructor's own review already acts as a check. Because verification exists only when AI influences grades, "None" can occur with either AI suggests or automatic grading; W1 fires only in the automatic case, so it does not repeat the main "None" penalty in every case. It represents the compounded risk of delegating a grade and choosing no review. An appeal matters more when students can see how the grade was made (W3). Some plausible pairs were left additive: appeal and verification both catch errors, but neither changes how well the other works; transparency does not change whether checks find errors. Data route × rollout is a genuine candidate (more courses expose more students' data) that was left out to keep each interaction distinct and justified; the brief values a well-justified interaction over an extra one. An earlier rule pairing automatic grading with a public AI service was removed: it repeated privacy harms already scored by those two choices without a separate mechanism.</p>
+  <div id="xlist"></div>
 
-    <!-- ============ INDICATORS ============ -->
-    <section aria-labelledby="ind-h">
-      <h2 id="ind-h">The indicators</h2>
-      <div id="indicator-table"></div>
-      <aside class="guide">
-        <strong>Guide questions</strong>
-        <ul>
-          <li>Why did you pick each indicator? Who cares about it (which stakeholder)?</li>
-          <li>Is each one distinct from the others?</li>
-        </ul>
-      </aside>
-    </section>
+  <h2 id="concepts">6. Course concepts used in the rules</h2>
+  <div class="scroll"><table class="stack" id="ctable"></table></div>
+  <p style="font-size:14px;color:var(--soft)">ACM principles cited: 1.2 avoid harm; 1.3 be honest and trustworthy; 1.4 be fair and take action not to discriminate; 1.6 respect privacy; 1.7 honor confidentiality; 2.1 strive for high quality; 2.5 give comprehensive and thorough evaluations of computer systems and their impacts, including possible risks; 3.7 recognize and take special care of systems that become integrated into the infrastructure of society.</p>
 
-    <!-- ============ OVERVIEW MATRIX ============ -->
-    <section aria-labelledby="matrix-h">
-      <h2 id="matrix-h">All rules at a glance</h2>
-      <p>Each cell lists the points for each option of that decision, in order. Purple codes (X1, X2...) mark interactions that also move that indicator.</p>
-      <div id="matrix"></div>
-    </section>
+  <h2 id="testing">7. Testing</h2>
+  <p>The interface has 3,888 settings. Settings that differ only in choices that do not apply are the same policy, which leaves <strong>2,028 distinct meaningful policies</strong>: 3 with human-only grading, 81 with AI feedback only, 972 with AI suggestions and 972 with automatic grading. Every one was scored and checked three ways:</p>
+  <ul>
+    <li><strong>Range:</strong> no score falls outside 0–100.</li>
+    <li><strong>No free option:</strong> every option has at least one cost.</li>
+    <li><strong>Real trade-offs:</strong> no single change of one option improves every indicator at once, including changes that switch other decisions on or off.</li>
+  </ul>
+  <p>All three checks pass, and the 0–100 cap never changed a score: every policy's raw sum for each indicator already falls within range. Two further sensitivity tests asked whether the presets' indicator-level conclusions depend on the exact values. The simulator never combines indicators into one total, so no conclusion below uses one.</p>
+  <ul>
+    <li><strong>One value at a time:</strong> each of the model's 79 non-zero effect values was moved by ±5 (158 changes).</li>
+    <li><strong>Many values at once:</strong> every effect value for one indicator was strengthened or weakened by 5 together; the three direct AI fairness penalties were set to 0, as if the multilingual-bias research were wrong (AI grades automatically Fairness −10, AI suggests Fairness −5 and W2 Fairness −10; the fairness penalties for no appeal, full rollout and W4a were kept); and 2,000 runs moved all 79 values at random by −5, 0 or +5 simultaneously (random seed 1).</li>
+  </ul>
+  <div class="scroll"><table>
+    <thead><tr><th>Conclusion</th><th>One at a time</th><th class="num">All at once (random runs where it fails)</th><th>Status</th></tr></thead>
+    <tbody>
+      <tr><td>Among the illustrated presets, High-automation configuration has the highest staff-workload score (lowest burden)</td><td>Never changed</td><td class="num">0%</td><td>Holds under these tests</td></tr>
+      <tr><td>Among the illustrated presets, High-automation configuration has the lowest governance accountability</td><td>Never changed</td><td class="num">0%</td><td>Holds under these tests</td></tr>
+      <tr><td>Among the illustrated presets, High-automation configuration has the lowest privacy and data protection</td><td>Never changed</td><td class="num">0%</td><td>Holds under these tests</td></tr>
+      <tr><td>Among the illustrated presets, Feedback-only pilot configuration has the highest fairness to diverse writers score</td><td>Changed in 1 case</td><td class="num">42%</td><td>Fragile</td></tr>
+      <tr><td>Under the draft calibration, Assisted-review configuration has a better staff-workload score than the Human-grading configuration (35 vs 30)</td><td>Changed in 7 cases</td><td class="num">43%</td><td>Fragile</td></tr>
+    </tbody>
+  </table></div>
+  <p><strong>The strongest stable finding is a trade-off:</strong> under this calibration, the High-automation configuration consistently trades governance accountability and privacy for lower staff workload, and this relationship remained stable across the sensitivity tests. Safeguards consume staff time and protect other values. Comparisons between configurations on a single indicator are reported only where they held; fragile ones are labelled as such.</p>
+  <p>"Holds under these tests" means only that the conclusion survived the perturbations listed above, not that it is generally true. Removing the three direct AI fairness penalties changed none of these conclusions. The site presents only the conclusions that held as findings of the model, and labels the fragile ones as outcomes of the draft calibration. Two different comparisons are reported, and they should not be confused: against the Human-grading preset, which uses a different rubric, Assisted-review scores 35 versus 30 on staff workload; against its matched human-only baseline with the same rubric, it has no staff-workload advantage (35 versus 35). The tests can be rerun with <code>test.py</code> and <code>globalsens.py</code> in the site's repository; the output of this run is saved as <code>sensitivity_log.txt</code>.</p>
 
-    <!-- ============ MAIN RULES ============ -->
-    <section aria-labelledby="rules-h">
-      <h2 id="rules-h">Rules for each decision</h2>
-      <aside class="guide">
-        <strong>Guide questions for each rule (one teammate can own 1&ndash;2 rules)</strong>
-        <ol>
-          <li><strong>What it does:</strong> one sentence in plain words.</li>
-          <li><strong>Evidence:</strong> which law, study, documented case, code of ethics, or university guideline supports it? Cite (Author, Year) and add to References.</li>
-          <li><strong>Weight:</strong> why this number and not a bigger or smaller one? Point to your scale.</li>
-          <li><strong>Course concepts:</strong> which framework or topic does it apply, and how?</li>
-          <li><strong>Assumption:</strong> what must be true for this rule to hold?</li>
-        </ol>
-      </aside>
-      <div id="rules"></div>
-    </section>
+  <h2 id="evidence">8. What kind of evidence supports what</h2>
+  <p>This framework intentionally separates empirical findings, governance recommendations, methodological standards, reasoned implications, and calibration decisions. Empirical studies support concerns regarding model-dependent validity and fairness, the possibility of workload reduction in specific contexts, and the existence of environmental costs associated with AI inference. Governance frameworks and educational standards support pilot testing, monitoring, transparency, fairness evaluation, validity assessment, and reliability assessment. Numerical score adjustments represent framework calibration choices informed by the literature rather than measured causal effects.</p>
+  <div class="grid2">
+    <div><h3>Empirical findings</h3><ul>
+      <li>LLM essay-scoring validity and reliability vary across models in an English-language-learner placement test (Pack et al., 2024).</li>
+      <li>GPT-4o showed race/ethnicity-related score differences in one English-language-learner essay corpus (Yamashita, 2025).</li>
+      <li>Unsupervised AI grades diverged from teachers' grades (Flodén, 2025; Wetzler et al., 2025).</li>
+      <li>Seven AI text detectors misclassified most of 91 TOEFL essays by non-native English writers as AI-generated, while classifying native writers' essays accurately (Liang et al., 2023). Detectors are not graders, and evidence from detectors does not necessarily generalise to grading systems; this is supporting evidence by analogy only.</li>
+      <li>AI inference consumes measurable energy (Luccioni et al., 2024).</li>
+      <li>One CS1 course reported about 40% less grading time with an LLM-assisted workflow (Apillanes et al., 2026).</li>
+      <li>In one chemistry-lab implementation, GTAs self-reported spending two to three fewer hours per week grading laboratory reports with AI assistance; no significant time difference was reported for in-lab assignments (Abiad et al., 2025). This supports possible workload relief in a specific reviewed workflow, not a universal saving estimate.</li>
+    </ul></div>
+    <div><h3>Law, governance and standards</h3><ul>
+      <li>Controllers should explain AI processing of personal data (NPC Advisory 2024-04, Sec. 2(A)), and automated decisions that pose a significant risk need meaningful human intervention and a way to contest them (Sec. 2(B)(2)(a)).</li>
+      <li>NIST's voluntary AI risk management framework recommends evaluating, documenting and monitoring AI risks, including bias, after deployment (NIST, 2023).</li>
+      <li>Institutions should validate generative AI systems before use (Miao &amp; Holmes, 2023).</li>
+      <li>AI-based scores should be evaluated separately for validity, reliability and fairness (Debelak &amp; Ziegler, 2026); these are foundational requirements in educational testing (AERA, APA, &amp; NCME, 2014).</li>
+    </ul></div>
+  </div>
+  <p><strong>Not supported, and not claimed:</strong> that any AI grading workflow here is already valid and reliable; that time savings will occur universally or with essays; that LLM scoring is always unfair to multilingual writers. Available time-saving studies are workflow-specific: they involve particular disciplines, assessment types, tools, prompts, class sizes, and levels of human review. They support the possibility of workload relief, not the model's exact numerical values.</p>
 
-    <!-- ============ INTERACTIONS ============ -->
-    <section aria-labelledby="x-h">
-      <h2 id="x-h">Interactions: when two decisions matter together</h2>
-      <p>An interaction is a rule where one decision's effect depends on another decision. Each one below uses a different pair of decisions.</p>
-      <aside class="guide">
-        <strong>Guide questions for interactions</strong>
-        <ul>
-          <li>The four below are <strong>unverified ideas</strong> from the topic-form notes. Keep one only if you can justify it.</li>
-          <li>Test sentence: "Decision A matters <em>more/less</em> when decision B is ___, because ___." If you can't finish the "because", drop it.</li>
-          <li>Course note: a well-justified interaction counts for more than an extra one.</li>
-        </ul>
-      </aside>
-      <div id="interactions"></div>
-    </section>
+  <h2 id="limits">9. Model-wide assumptions and limitations</h2>
+  <div class="textcard"><p style="margin:0"><strong>Our position.</strong> This simulator does not claim that human grading is perfect or that AI grading is inherently unethical. It compares policy designs using one transparent, group-calibrated ethical framework. Different reasonable calibrations may produce different results.</p></div>
+  <h3>What the model simplifies or leaves out</h3>
+  <ul>
+    <li><strong>Effects add up.</strong> Apart from the seven interaction branches, the model assumes decisions do not change each other's effects.</li>
+    <li><strong>Indicators are never combined.</strong> The simulator never adds indicators into one "best" score, because how much privacy is worth against workload is a value judgement for the user. Adding −15 governance accountability and +15 workload does not make a policy "even"; the numbers show where trade-offs fall, and the judgement stays with the user.</li>
+    <li><strong>One event can move several indicators.</strong> Indicators intentionally measure distinct ethical dimensions even when affected by the same event. Unchecked AI grading, for example, lowers Accuracy (is the grade right?), Governance accountability (who answers for it?) and Fairness (does it fall harder on some students?). These are different questions with different people affected, but a reader who sees them as one harm will see it counted more than once. Interaction rules add effects only when two particular choices meet, never for a single choice.</li>
+    <li><strong>AI use does not automatically reduce governance accountability.</strong> In this model, AI suggestions with an instructor deciding carry no governance-accountability penalty; the losses come from automatic grading and from removing verification.</li>
+    <li><strong>The draft weights may lean against AI.</strong> Human-only grading earns governance-accountability and privacy gains, and safeguards cost time, so safeguarded AI policies gain little or no staff time (see Testing). The group must decide whether that reflects the evidence or the calibration. The framework does not attempt to represent potential future improvements in AI grading accuracy, fairness, privacy controls, or energy efficiency.</li>
+    <li><strong>Governance and human-grading quality are simplified.</strong> The model does not separately represent audit logs, approval workflows, staff training, moderation, grievance-system capacity, or human graders' own bias, fatigue and inconsistency; these are folded into the verification, transparency, appeal and rubric decisions. Human-only grading is the baseline, so it may look better than it is.</li>
+    <li><strong>Human grading's procedural fairness is fixed at the midpoint.</strong> Under human-only grading, the transparency and appeal decisions switch off, so procedural fairness stays at 50 while AI policies can reach 90. This is a modelling scope choice, not evidence that human grading is less fair in process: the university's ordinary feedback and grade-appeal arrangements are assumed unchanged and scored as neutral, and only the additional notice, explanation and appeal choices that AI use requires are scored.</li>
+    <li><strong>Checked AI grades can score above human-only grading on accuracy.</strong> Verification adds accuracy (+5 or +10) because it is an extra quality-control step, and AI suggests carries no accuracy cost of its own because the instructor still decides. So Assisted-review (60) scores above the same policy graded by humans alone (55). This reflects the presence of an additional check, which the human-only baseline does not include, not a claim that AI grades more accurately than people.</li>
+    <li><strong>Detection is not correction.</strong> The fairness and governance-accountability benefits of monitoring in this model are conditional: they represent a policy that requires documented corrective action, not monitoring that merely detects and records problems. For the bias audit, that action means investigating the cause, documenting findings, reviewing whether affected students require remediation (such as regrading), and changing later grading practice (such as model adjustment or suspending the workflow). Verification likewise assumes errors found are corrected before release. Nothing in the model forces that follow-through.</li>
+    <li><strong>Procedural fairness rewards process, not outcomes.</strong> A full explanation raises procedural fairness even if the grade itself is wrong, because notice and reasons are owed to students in their own right (procedural justice); the accuracy score is what tracks whether the grade is right.</li>
+    <li><strong>Instructors are assumed to review AI suggestions genuinely.</strong> Rubber-stamping (automation bias) is not modelled, so AI suggests may look safer than it is.</li>
+    <li><strong>A bias audit is assumed to be possible.</strong> It needs group-level data, and the privacy cost of collecting it is not modelled.</li>
+    <li><strong>Automatic grading is limited to low-stakes work.</strong> The model does not cover high-stakes grades or plagiarism checks.</li>
+    <li><strong>AI-text detectors are left out on purpose.</strong> Tested detection tools were neither accurate nor reliable (Weber-Wulff et al., 2023), and detectors have misclassified non-native English writing as AI-generated (Liang et al., 2023). A policy that added detectors to AI grading would add a further fairness risk for multilingual students that this model does not score.</li>
+    <li><strong>Environmental sustainability is scored as proportionality, not emissions.</strong> It represents the proposition that more AI inference activity generally creates more computing demand; for that reason the indicator is labelled "proportionality of AI use", not carbon impact. No estimate of actual energy use is made; the rules rest on inference-energy research (Luccioni et al., 2024) and stated assumptions. The model does not use the number of students, essay length, model size, number of AI requests, or local versus cloud computing, so sizes are symbolic. Human grading also uses energy and infrastructure (computers, printing, travel), which the model does not count; human-only's +5 marks avoided AI inference relative to the midpoint, a calibration assumption that has not been compared with total AI resource use. AI feedback only carries no environment cost although drafting comments also runs inference, and automatic grading costs more than AI suggests although both run the AI once per submission; both are calibration choices flagged for group review. The brief requires that no option beat another on every indicator, and removing human-only's +5 would break that, so any change must be justified and retested.</li>
+    <li><strong>Evidence comes mostly from other countries and other subjects.</strong> No study we found measures AI grading in a Philippine university, and the time-saving studies concern computer science and chemistry, not essays. The Philippine anchors are legal: the Data Privacy Act and NPC Advisory 2024-04.</li>
+  </ul>
+  <h3>Whose perspectives it may miss</h3>
+  <ul>
+    <li>Students with disabilities, neurodivergent students and students using assistive technologies, whose writing or assessment formats an AI may handle differently. Fairness is measured through one group, multilingual and non-standard-English writers, because the scenario concerns multilingual students and the most relevant evidence we found, though limited and partly indirect, concerns English-language-learner and non-native writing; it is a narrow operationalisation of fairness.</li>
+    <li>Students writing in Filipino or regional languages, rather than English as a second language.</li>
+    <li>Part-time and contractual faculty, who may face pressure to accept AI grades to manage their loads.</li>
+    <li>Students with limited connectivity in distance and online programmes.</li>
+    <li>Teaching assistants, whose work and accountability differ from instructors'.</li>
+    <li>Vendors' and AI developers' own constraints, which the model treats only through the data route.</li>
+  </ul>
+  <h3>Which values are hypothetical</h3>
+  <p>Every number in the simulator is hypothetical: the starting point of 50, every effect size and every interaction size. Sources or stated reasons support the direction of the rules, not their size. The scores illustrate trade-offs and do not predict outcomes at any real university.</p>
+</div></div></section>
+</main>
 
-    <!-- ============ MODEL-WIDE ASSUMPTIONS ============ -->
-    <section aria-labelledby="lim-h">
-      <h2 id="lim-h">Model-wide assumptions and limitations</h2>
-      <aside class="guide">
-        <strong>Guide questions (answer each in 1&ndash;3 sentences)</strong>
-        <ul>
-          <li><strong>What does the model leave out?</strong> Costs, staff morale, student mental health, time (effects that build up over semesters)?</li>
-          <li><strong>What does it simplify?</strong> Effects simply add up; real effects may multiply or have thresholds. Scores are capped at 0&ndash;100.</li>
-          <li><strong>Whose perspectives may be missing?</strong> Were students or registrar staff actually consulted? Groups outside the Philippines?</li>
-          <li><strong>Which values are hypothetical?</strong> (All scores and weights.) Say this plainly.</li>
-          <li><strong>What would make it better?</strong> Real data, surveys, expert review.</li>
-        </ul>
-      </aside>
-      <h3>What the model leaves out</h3>
-      <p><span class="ph">[Write here.]</span></p>
-      <h3>What it simplifies</h3>
-      <div class="example">
-        <span class="example-tag">Starter text (check and rewrite)</span>
-        <p>Effects are added together, and scores are kept between 0 and 100. Real effects may compound, cancel out, or appear only past a threshold. The model has no time dimension: it shows one semester's setup, not how effects build up. <span class="ph">[Add your own.]</span></p>
-      </div>
-      <h3>Whose perspectives it may miss</h3>
-      <p><span class="ph">[Write here.]</span></p>
-      <h3>Which values are hypothetical</h3>
-      <div class="example">
-        <span class="example-tag">Starter text (check and rewrite)</span>
-        <p>All scores and weights are illustrative. They rank the direction and rough size of effects using the evidence cited above; they are not measurements. <span class="ph">[Add your own.]</span></p>
-      </div>
-    </section>
-  </main>
-
-  <footer class="site-footer">
-    <p>IS 201 final project by <span data-site="groupName">our group</span>. This simulator illustrates ethical trade-offs; it does not predict real outcomes, and all scores are hypothetical.</p>
-  </footer>
+<footer class="site"><div class="wrap"><span>Ma'a Kheru · IS 201 Computer Ethics · Final Group Project</span><span>Scores are hypothetical and illustrate trade-offs; they do not predict real outcomes.</span></div></footer>
+<script src="data.js"></script>
+<script src="model.js"></script>
+<script src="rules.js"></script>
 </body>
 </html>
