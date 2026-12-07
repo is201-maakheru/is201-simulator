@@ -22,13 +22,13 @@
 
   // Interaction conditions, keyed by rule id (effects live in data.js)
   var COND = {
-    W1: function (p) { return p["AI involvement"] === AUTO && p["Verification"] === "None"; },
-    W2: function (p) { return (p["AI involvement"] === SUG || p["AI involvement"] === AUTO) && p["Rubric"] === "General criteria"; },
-    W3a: function (p) { return isActive("Appeal", p) && p["Transparency"] === "Full explanation" && p["Appeal"] === "Open appeal, human review"; },
-    W3b: function (p) { return isActive("Appeal", p) && p["Transparency"] === "No disclosure" && p["Appeal"] !== "No appeal of AI grades"; },
-    W4a: function (p) { return isActive("Verification", p) && p["Rollout"] === "Every course at once" && p["Verification"] !== "Spot-checks + bias audit with corrective review"; },
-    W4b: function (p) { return isActive("Verification", p) && p["Rollout"] === "One-term pilot" && p["Verification"] === "Spot-checks + bias audit with corrective review"; },
-    W6: function (p) { return p["AI involvement"] === AUTO && p["Rollout"] === "Every course at once"; }
+    IR1: function (p) { return p["AI involvement"] === AUTO && p["Verification"] === "None"; },
+    IR2: function (p) { return (p["AI involvement"] === SUG || p["AI involvement"] === AUTO) && p["Rubric"] === "General criteria"; },
+    IR3a: function (p) { return isActive("Appeal", p) && p["Transparency"] === "Full explanation" && p["Appeal"] === "Open appeal, human review"; },
+    IR3b: function (p) { return isActive("Appeal", p) && p["Transparency"] === "No disclosure" && p["Appeal"] !== "No appeal of AI grades"; },
+    IR4a: function (p) { return isActive("Verification", p) && p["Rollout"] === "Every course at once" && p["Verification"] !== "Spot-checks + bias audit with corrective review"; },
+    IR4b: function (p) { return isActive("Verification", p) && p["Rollout"] === "One-term pilot" && p["Verification"] === "Spot-checks + bias audit with corrective review"; },
+    IR5: function (p) { return p["AI involvement"] === AUTO && p["Rollout"] === "Every course at once"; }
   };
 
   function score(p) {

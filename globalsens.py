@@ -24,11 +24,11 @@ for k in m.IND:
             if e.get(k): e[k]+=dv if e[k]>0 else -dv   # strengthen/weaken magnitudes of that indicator
         c=claims(); reset()
         print(f"all {k} magnitudes {dv:+d}:",[n for n,v in c.items() if not v] or "all hold")
-# 2. multilingual-bias literature wrong: remove fairness penalties from AI grading and W2
+# 2. multilingual-bias literature wrong: remove fairness penalties from AI grading and IR2
 A=m.DEC["AI involvement"]; A["AI grades automatically (low-stakes)"]["Fairness"]=0; A["AI suggests, instructor decides"]["Fairness"]=0
 for x in m.X:
-    if x[0]=="W2": x[3]["Fairness"]=0
-print("removed: AI grades automatically Fairness -10, AI suggests Fairness -5, W2 Fairness -10")
+    if x[0]=="IR2": x[3]["Fairness"]=0
+print("removed: AI grades automatically Fairness -10, AI suggests Fairness -5, IR2 Fairness -10")
 c=claims(); reset(); print("no AI fairness penalties:",[n for n,v in c.items() if not v] or "all hold")
 # 3. Monte Carlo: every nonzero weight jittered by -5/0/+5 at once
 random.seed(1); N=2000; fails={n:0 for n in claims()}

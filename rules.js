@@ -44,5 +44,5 @@
     rows.map(([n, p]) => { const r = M.score(p); return `<tr><td>${esc(n)}</td>${M.IND.map(k => `<td class="num">${r.scores[k]}</td>`).join("")}<td>${r.fired.length ? esc(r.fired.join(", ")) : "none"}</td></tr>`; }).join("") + "</tbody>";
   const a = M.score(A).scores, c = M.score(C).scores, d = M.score(Dp).scores;
   document.getElementById("workednote").textContent =
-    `Under the draft weights, removing verification and switching to general criteria buys ${c.Workload - a.Workload} more staff-workload points and costs ${a.Accuracy - c.Accuracy} points of accuracy. Letting AI then set the grade itself fires W1 as well: ${d.Workload - c.Workload} more staff-workload points cost a further ${c.Accuracy - d.Accuracy} points of accuracy and ${c.Accountability - d.Accountability} of governance accountability.`;
+    `Under these weights, removing verification and switching to general criteria buys ${c.Workload - a.Workload} more staff-workload points and costs ${a.Accuracy - c.Accuracy} points of accuracy. Letting AI then set the grade itself fires IR1 as well: ${d.Workload - c.Workload} more staff-workload points cost a further ${c.Accuracy - d.Accuracy} points of accuracy and ${c.Accountability - d.Accountability} of governance accountability.`;
 }

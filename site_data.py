@@ -25,17 +25,19 @@ indicators = [
 
 # Short concept codes used in the rules table (expanded on Page 3)
 concepts = {
- "C": "Consequences: severity, likelihood, time horizon, reversibility (Pugoy, 2026, step 3)",
- "DR": "Duties and rights: role duties, honesty, privacy (Pugoy, 2026, step 4)",
- "V": "Character and virtue: diligence, integrity, care (Pugoy, 2026, step 5)",
- "DJ": "Distributive justice: who carries benefits and burdens (Pugoy, 2026, step 6)",
- "PJ": "Procedural justice: notice, reasons, a chance to be heard (Pugoy, 2026, step 6)",
- "ALT": "Alternatives and safeguards: human review, phased deployment, monitoring (Pugoy, 2026, step 8)",
- "ACM": "ACM Code of Ethics (2018)",
+ "C": "Consequences: how serious and how likely the outcomes are (Pugoy, 2026b, Question 3); the group adds time horizon and reversibility",
+ "DR": "Duties and rights: which duties and rights are involved (Pugoy, 2026b, Question 4)",
+ "V": "Character and virtue: what responsible professional character requires (Pugoy, 2026b, Question 5)",
+ "DJ": "Justice and fairness: how benefits and burdens are distributed (Pugoy, 2026b, Question 6)",
+ "PJ": "Procedural fairness: notice, reasons and a chance to contest a decision (NPC, 2024, Sec. 2; applies Pugoy, 2026b, Question 6)",
+ "ALT": "Alternatives: which other options are available (Pugoy, 2026b, Question 8), applied here as human review, phased deployment and monitoring",
+ "ACM": "ACM Code of Ethics and Professional Conduct, by principle number (Association for Computing Machinery, 2018)",
  "FIP": "OECD fair information practices (Reynolds, 2019, Ch. 4)",
- "DPA": "Data Privacy Act principles: transparency, legitimate purpose, proportionality",
+ "DPA": "Data Privacy Act principles: transparency, legitimate purpose, proportionality, with data minimisation (Pugoy, 2026c)",
  "FMEA": "Failure mode and effects analysis: severity and detection (Reynolds, 2019, Ch. 7)",
- "SUS": "Computing and sustainability",
+ "SUS": "Sustainability: whether AI's benefits justify its computing and resource use (Pugoy, 2026d)",
+ "AIE": "AI ethics principles: humans remain accountable; meaningful human oversight; transparency and explainability; fairness and non-discrimination; privacy for data sent to AI services (Pugoy, 2026d)",
+ "DEP": "Responsible deployment: testing, staged deployment, monitoring and rollback before broad release (Pugoy, 2026e)",
 }
 
 # option metadata: why (fired-rule sentence: benefit and cost), because, evidence, weight, concepts, assumption
@@ -44,7 +46,7 @@ O = {
  why="Instructors grade everything: a named person answers for every grade and no student work goes to an AI service, but instructors carry the full grading load.",
  because="With no AI in the loop, accountability and data control stay with the university, and instructors get no time relief.",
  evidence="Reasoned. The workload direction is the mirror of the time savings reported for AI-assisted grading (Apillanes et al., 2026; Abiad et al., 2025).",
- weight="Governance accountability +10 and Privacy +10: clear, routine benefits. Workload −15: a recurring load every term in every course (time-horizon exception, needs group approval). Environment +5: calibration assumption.",
+ weight="Governance accountability +10 and Privacy +10: clear, routine benefits. Workload −15: a recurring load every term in every course (time-horizon exception, approved by the group). Environment +5: calibration assumption.",
  concepts="DR (role duty to grade) · DJ (instructors carry the burden) · ACM 2.5",
  assumption="Manual grading's environmental footprint is treated as negligible; this has not been compared with total AI resource use."),
 "AI feedback only, no grade": dict(
@@ -57,7 +59,7 @@ O = {
 "AI suggests, instructor decides": dict(
  why="AI proposes a grade that the instructor accepts or changes: grading gets faster, but AI suggestions can anchor judgement and student work leaves the instructor's hands.",
  because="Human-supervised AI grading saved time in some reported workflows, and studies in specific settings found differences between AI and human grades, so the instructor's decision limits the risk rather than removing it.",
- evidence="Workload direction sourced: one CS1 course reported 40% less grading time with an LLM-assisted workflow (Apillanes et al., 2026). Accuracy concern: ChatGPT 3.5 matched teachers' final grades on 29.7% of 463 exam responses (Flodén, 2025).",
+ evidence="Workload direction sourced: one CS1 course reported 40% less grading time with an LLM-assisted workflow (Apillanes et al., 2026). Accuracy concern: ChatGPT 3.5 matched teachers' final grades on about 30% of 463 exam responses (Flodén, 2025).",
  weight="Workload +10: clear; the source supports direction, not size. Fairness, Privacy, Environment −5: small.",
  concepts="C (benefit vs risk) · DJ · ALT (human review) · ACM 2.5",
  assumption="The instructor genuinely reviews each suggestion; rubber-stamping is not modelled."),
@@ -189,7 +191,7 @@ upd("Human only", because="No third-party AI processing occurs and a named instr
     assumption="Manual grading's environmental footprint is treated as negligible, which has not been compared with total AI resource use. Human graders can also be biased, inconsistent or fatigued; the model does not score human grading error separately (the rubric decision partly captures it).")
 upd("AI feedback only, no grade", weight="All ±5: small, easily reversed effects. Workload −5 is not an absolute increase in work: it is still 10 points more relief than human-only grading (−15).")
 upd("AI suggests, instructor decides", tag="Mixed",
-    evidence="Mixed. Workload direction sourced: one CS1 course reported 40% less grading time with an LLM-assisted workflow (Apillanes et al., 2026). Accuracy concern sourced: ChatGPT 3.5 matched teachers' final grades on 29.7% of 463 exam responses (Flodén, 2025). Fairness, Privacy and Environment −5 are reasoned calibration.")
+    evidence="Mixed. Workload direction sourced: one CS1 course reported 40% less grading time with an LLM-assisted workflow (Apillanes et al., 2026). Accuracy concern sourced: ChatGPT 3.5 matched teachers' final grades on about 30% of 463 exam responses (Flodén, 2025). Fairness, Privacy and Environment −5 are reasoned calibration.")
 upd("AI grades automatically (low-stakes)", tag="Mixed",
     evidence="Mixed. Accuracy and fairness directions sourced: Flodén (2025); Wetzler et al. (2025), where ChatGPT scored 186 essays differently from eight instructors despite a shared rubric; Pack et al. (2024); Yamashita (2025); by analogy, AI text detectors penalised non-native English writing (Liang et al., 2023). Environment direction from inference-energy research (Luccioni et al., 2024). Governance accountability −15, Privacy −10, Procedural −5 and Workload +15 are reasoned calibration.")
 upd("Spot-checks + bias audit with corrective review",
@@ -228,49 +230,43 @@ upd("Every grade checked", assumption="Reviewers identify and correct material e
 upd("AI grades automatically (low-stakes)", weight="Governance accountability −15: direct answerability is weaker unless a named reviewer has authority to explain and correct the outcome, and that is hard to restore after grades are issued. Workload +15: recurring relief (time-horizon exception). Others ±10 clear; Procedural −5 small.")
 
 X = {
-"W1": dict(short="Automatic grading with no verification",
+"IR1": dict(short="Automatic grading with no verification",
   if_="AI grades automatically AND verification is None",
   why="AI sets the grade and nobody checks it, so errors reach students with no human step at all.",
   because="Under AI suggests, the instructor still reviews each suggestion; under automatic grading, no verification means no person looks at the grade at all, so the missing check matters more.",
   evidence="Reasoned (Flodén, 2025: unsupervised ChatGPT grades differed from teachers'; FMEA detection).",
   weight="Accuracy −10, Governance accountability −10: clear (undetected failures).", concepts="FMEA · C · ACM 2.5",
-  assumption="Verification exists only when AI influences grades (it is switched off for human-only and feedback-only policies), so 'None' can occur with either AI suggests or automatic grading. W1 fires only for the automatic case, not for every 'None'; the main 'None' penalty covers the suggest case. W1 represents the compounded risk of delegating a grade and choosing no review."),
-"W2": dict(short="AI grading against vague criteria",
+  assumption="Verification exists only when AI influences grades (it is switched off for human-only and feedback-only policies), so 'None' can occur with either AI suggests or automatic grading. IR1 fires only for the automatic case, not for every 'None'; the main 'None' penalty covers the suggest case. IR1 represents the compounded risk of delegating a grade and choosing no review."),
+"IR2": dict(short="AI grading against vague criteria",
   if_="AI suggests or grades AND rubric is General criteria",
   why="An AI grading against vague criteria can reward style over substance, which hits non-standard writers hardest.",
   because="Vague criteria plus AI grading compounds style-over-substance errors, and LLM scoring of English-language-learner essays varies by model.",
   evidence="Reasoned (Wetzler et al., 2025; Pack et al., 2024). Related evidence by analogy: AI text detectors misclassified most TOEFL essays by non-native English writers as AI-generated, because writing with less varied word choice looks machine-like to them (Liang et al., 2023). Detectors are not graders, but the finding shows how AI judgements of writing can penalise second-language style.", weight="Accuracy −5, Fairness −10.", concepts="DJ · C · ACM 1.4",
   assumption="Fairness cannot be assumed; LLM scoring is not always unfair to multilingual writers."),
-"W3a": dict(short="Full explanation with open appeal",
+"IR3a": dict(short="Full explanation with open appeal",
   if_="Transparency is Full explanation AND appeal is Open appeal (only when AI suggests or grades)",
   why="Students can see how the grade was made and have it reviewed, so the appeal is meaningful.",
   because="Students can contest what they can see.", evidence="Reasoned (NIST, 2023, recommends transparency and appeal mechanisms).",
   weight="Procedural +10: clear.", concepts="PJ · DR", assumption="None beyond the general model assumptions."),
-"W3b": dict(short="An appeal route with no disclosure",
+"IR3b": dict(short="An appeal route with no disclosure",
   if_="Transparency is No disclosure AND an appeal is offered (only when AI suggests or grades)",
   why="An appeal exists, but students cannot see that AI shaped the grade, so it is hard to use.",
   because="A challenge is less meaningful when a student cannot understand the basis of the AI-influenced outcome.",
   evidence="Reasoned (NIST, 2023).", weight="Procedural −5: group calibration.", concepts="PJ · DR (honesty)",
   assumption="None beyond the general model assumptions."),
-"W4a": dict(short="Full rollout without a bias audit",
+"IR4a": dict(short="Full rollout without a bias audit",
   if_="Rollout is Every course at once AND verification is not the bias audit with corrective review (only when AI suggests or grades)",
   why="AI grading reaches every course before anyone checks for bias.",
   because="At full scale without an audit, bias can spread before anyone checks for it.",
   evidence="Reasoned (NIST, 2023; Miao & Holmes, 2023; AERA, APA, & NCME, 2014).", weight="Fairness −5: group calibration.",
   concepts="DJ · ALT · C (scale)", assumption="None beyond the general model assumptions."),
-"W4b": dict(short="Pilot with a bias audit",
+"IR4b": dict(short="Pilot with a bias audit",
   if_="Rollout is One-term pilot AND verification is the bias audit with corrective review (only when AI suggests or grades)",
   why="A pilot with a bias audit can catch problems before AI grading widens.",
   because="Testing and monitoring before broad deployment can catch bias before rollout widens.",
   evidence="Reasoned (NIST, 2023; Miao & Holmes, 2023).", weight="Fairness +5, Governance accountability +5: group calibration.",
   concepts="ALT · V (prudence) · DJ", assumption="Audit findings are acted on before rollout."),
-"W5": dict(short="Automatic grading through a public AI",
-  if_="AI grades automatically AND named work goes to a public AI",
-  why="The most student work and identity is processed outside the university's direct systems, with no human step in between, while the university remains accountable for safeguards.",
-  because="Automatic grading through a public tool maximises the personal data sent outside the university.",
-  evidence="Reasoned from law (NPC Advisory 2024-04; RA 10173).", weight="Privacy −10: clear.",
-  concepts="FIP · DPA · ACM 1.6", assumption="None beyond the general model assumptions."),
-"W6": dict(short="Automatic grading in every course",
+"IR5": dict(short="Automatic grading in every course",
   if_="AI grades automatically AND rollout is Every course at once",
   why="Every grade in every course runs through AI, multiplying computing use.",
   because="Automatic grading sets the intensity of AI use and rollout sets its scale; together, every grade in every course runs through AI inference, which has an energy cost.",
@@ -289,10 +285,10 @@ decision_meta = {
 }
 # ---- v1.12 revisions: every effect explained, real assumptions, wording fixes (no weight changes) ----
 upd("Human only", because="No third-party AI processing occurs and an authorised human grader makes every grade, so responsibility and data stay inside the university; but graders get no time relief, and no AI computing is used.",
-    weight="Governance accountability +10 and Privacy +10: clear, routine benefits. Workload −15: a recurring load every term in every course (time-horizon exception, needs group approval). Environment +5: a calibration assumption that grading without AI inference is the most proportionate computing use; it marks avoided inference, not a measured footprint.")
+    weight="Governance accountability +10 and Privacy +10: clear, routine benefits. Workload −15: a recurring load every term in every course (time-horizon exception, approved by the group). Environment +5: a calibration assumption that grading without AI inference is the most proportionate computing use; it marks avoided inference, not a measured footprint.")
 upd("AI suggests, instructor decides",
     because="Human-supervised AI grading saved time in some reported workflows (Workload +10). Each submission still goes to an AI service (Privacy −5) and runs an inference (Environment −5), and AI scoring has varied by model and student group (Fairness −5). The instructor's decision is assumed to absorb the accuracy risk, so this option carries no accuracy effect of its own; checking for errors is scored separately under Verification.",
-    evidence="Mixed. Workload direction sourced: one CS1 course reported 40% less grading time with an LLM-assisted workflow (Apillanes et al., 2026). The accuracy concern (ChatGPT 3.5 matched teachers' final grades on 29.7% of 463 exam responses; Flodén, 2025) is why Verification is a separate decision; it is not scored here. Fairness, Privacy and Environment −5 are reasoned calibration.")
+    evidence="Mixed. Workload direction sourced: one CS1 course reported 40% less grading time with an LLM-assisted workflow (Apillanes et al., 2026). The accuracy concern (ChatGPT 3.5 matched teachers' final grades on about 30% of 463 exam responses; Flodén, 2025) is why Verification is a separate decision; it is not scored here. Fairness, Privacy and Environment −5 are reasoned calibration.")
 upd("AI grades automatically (low-stakes)",
     because="No person decides each grade. Unsupervised AI grades have differed from teachers' and varied by model and student group (Accuracy −10, Fairness −10). With no human decision-maker, answerability is weakest (Governance accountability −15) and students lose the human intervention the NPC advisory expects for consequential automated decisions (Procedural −5). The group treats fully automated processing of student work as a greater privacy risk than assisted use, because automated decisions engage additional data-subject safeguards (Privacy −10). AI also processes every submission without a human pass, the highest intensity of use (Environment −10), while giving the most time back (Workload +15).")
 upd("No disclosure", because="Students may still contest a grade, but they cannot understand or challenge AI's role when its use is undisclosed; responsibility for the AI's part is also harder to examine.",
@@ -309,15 +305,15 @@ upd("Pseudonymized submissions (secure ID mapping)",
     why="Names and student numbers are replaced with codes before AI sees the work, and the university keeps a secure key: stronger privacy protection, but grades take an extra step to trace back for appeals.",
     because="Data minimisation limits what can leak or be misused (Privacy +15); re-linking codes to students adds a step to every appeal (Governance accountability −5).",
     assumption="Pseudonymized data remain personal data and can be re-linked; re-identification risk also remains through writing content, metadata and small cohorts. A secure mapping is needed to trace grades back for appeals; the Governance accountability −5 reflects that extra step.")
-X["W3a"]["assumption"]="Explanations are specific enough for students to identify what to contest."
-X["W3b"]["assumption"]="Students who are not told AI was used cannot frame an appeal about the AI's contribution."
-X["W3b"]["because"]="An appeal still exists, but it is weaker when a student cannot see the AI's part in the outcome."
-X["W4a"]["because"]="Spot-checks or full checks catch individual errors, but only the audit compares outcomes across student groups; at full scale without it, group-level bias can spread before anyone looks for it."
-X["W4a"]["why"]="AI grading reaches every course without a group-level bias audit, so systematic bias can spread unnoticed."
-X["W4a"]["assumption"]="Individual checks do not detect group-level patterns; only the audit compares groups."
-X["W6"]["because"]="Automatic grading and full rollout each carry their own environment cost. W6 adds only the extra cost of both at once: every grade in every course runs through AI with no human pass, the highest intensity at the widest scale."
-X["W6"]["assumption"]="Per-grade inference cost is roughly constant, so total computing grows with both intensity and scale."
-X["W2"]["why"]="An AI grading against vague criteria can reward style over substance, which can hit non-standard writers hardest."
+X["IR3a"]["assumption"]="Explanations are specific enough for students to identify what to contest."
+X["IR3b"]["assumption"]="Students who are not told AI was used cannot frame an appeal about the AI's contribution."
+X["IR3b"]["because"]="An appeal still exists, but it is weaker when a student cannot see the AI's part in the outcome."
+X["IR4a"]["because"]="Spot-checks or full checks catch individual errors, but only the audit compares outcomes across student groups; at full scale without it, group-level bias can spread before anyone looks for it."
+X["IR4a"]["why"]="AI grading reaches every course without a group-level bias audit, so systematic bias can spread unnoticed."
+X["IR4a"]["assumption"]="Individual checks do not detect group-level patterns; only the audit compares groups."
+X["IR5"]["because"]="Automatic grading and full rollout each carry their own environment cost. IR5 adds only the extra cost of both at once: every grade in every course runs through AI with no human pass, the highest intensity at the widest scale."
+X["IR5"]["assumption"]="Per-grade inference cost is roughly constant, so total computing grows with both intensity and scale."
+X["IR2"]["why"]="An AI grading against vague criteria can reward style over substance, which can hit non-standard writers hardest."
 
 upd("Human only", why="Instructors and other authorised graders grade everything: a person answers for every grade and no student work goes to an AI service, but staff carry the full grading load.")
 upd("Course rubric + marked examples", why="Course-specific criteria with marked examples give every grader, human or AI, the same reference points, at a preparation cost.")
@@ -325,8 +321,34 @@ upd("Every course at once", why="AI grading starts in every course at once: the 
 upd("Limited appeal", why="One written request is allowed: a narrow remedy that takes little staff time.")
 upd("Disclose AI use", why="Students are told AI was involved, but not how: they can ask questions, and instructors spend some time answering them.")
 
-upd("Standardized rubric", because="A shared rubric improves consistency (Accuracy +5) but cannot reflect every course's aims or writing conventions, so writers whose strengths it does not describe may be marked down (Fairness \u22125). Treating this as no fairer than general criteria is a calibration choice flagged for group review.")
+upd("Standardized rubric", because="A shared rubric improves consistency (Accuracy +5) but cannot reflect every course's aims or writing conventions, so writers whose strengths it does not describe may be marked down (Fairness \u22125). Treating this as no fairer than general criteria is a calibration choice the group approved.")
 
+
+# v1.21: course-module concepts added to the rules they support (Topics 5 and 6)
+ADD = {
+ "AI feedback only, no grade": "AIE (human oversight)",
+ "AI suggests, instructor decides": "AIE (human oversight)",
+ "AI grades automatically (low-stakes)": "AIE (accountability, human oversight)",
+ "None": "AIE (accountability)",
+ "Random spot-checks": "AIE (human oversight)",
+ "Every grade checked": "AIE (human oversight)",
+ "Spot-checks + bias audit with corrective review": "AIE (fairness)",
+ "No disclosure": "AIE (transparency)",
+ "Disclose AI use": "AIE (transparency)",
+ "Full explanation": "AIE (transparency)",
+ "No appeal of AI grades": "AIE (transparency: questioning decisions)",
+ "Open appeal, human review": "AIE (transparency: questioning decisions)",
+ "Named work to public AI": "AIE (privacy)",
+ "Licensed service, data agreement": "AIE (privacy)",
+ "Pseudonymized submissions (secure ID mapping)": "AIE (privacy)",
+ "Every course at once": "DEP",
+ "Large-enrolment courses only": "DEP",
+ "One-term pilot": "DEP",
+}
+XADD = {"IR1": "AIE (accountability, human oversight)", "IR3a": "AIE (transparency)", "IR3b": "AIE (transparency)",
+        "IR4a": "AIE (fairness) · DEP", "IR4b": "AIE (fairness) · DEP"}
+for k, v in ADD.items(): O[k]["concepts"] = O[k]["concepts"] + " · " + v
+for k, v in XADD.items(): X[k]["concepts"] = X[k]["concepts"] + " · " + v
 basis = {}
 for d in m.DEC:
     for o in m.DEC[d]: assert o in O, o

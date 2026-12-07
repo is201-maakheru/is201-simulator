@@ -186,3 +186,33 @@ details summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;alig
 .pinbox{font-size:14px;background:var(--ap-pale);border:1px solid var(--ap-line);border-radius:10px;padding:8px 10px;margin:6px 20px}
 .score .pinv{grid-column:1/-1;font-size:13px;color:var(--ink-soft)}
 .score .pinv:empty{display:none}
+
+/* v1.18 reading layout: one aligned column, justified prose, more breathing room */
+.textcard{max-width:920px;margin-inline:auto}
+.textcard p,.textcard li{max-width:none;text-align:justify;-webkit-hyphens:auto;hyphens:auto;text-wrap:pretty}
+.textcard p{margin:0 0 14px}
+.textcard ol,.textcard ul{padding-left:1.4em;margin:0 0 16px}
+.textcard li{margin:0 0 10px}
+.textcard h2{margin-top:1.9em}
+.textcard h2:first-child{margin-top:0}
+.textcard h3{margin-top:1.6em}
+.textcard .scroll{margin:18px 0 28px}
+.textcard td,.textcard th,.textcard td p,.textcard .rule p,.textcard .rule li,.refs p,.notice,.lede,.toc{text-align:left;-webkit-hyphens:manual;hyphens:manual}
+.rgrid{grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:16px;margin-top:12px}
+.rule{padding:18px 20px}
+.rule dl{grid-template-columns:minmax(0,1fr);gap:0}
+.rule dt{font-size:12px;text-transform:uppercase;letter-spacing:.06em;margin-top:12px}
+.rule dt:first-of-type{margin-top:2px}
+.rule dd{text-align:left;margin:2px 0 0}
+@media(max-width:600px){.textcard p,.textcard li{text-align:left;-webkit-hyphens:manual;hyphens:manual}}
+.textcard p.label{text-align:left;margin-bottom:8px}
+.pagehead:not(.compact) .wrap{max-width:calc(920px + 2*max(4vw,16px))}
+.textcard p.lede,.textcard .lede{text-align:left;-webkit-hyphens:manual;hyphens:manual}
+/* v1.19: no brand link in the header; nav sits on the right */
+header.site .wrap{justify-content:center}
+/* v1.19: justify body paragraphs and lists on every page (wide screens only) */
+@media(min-width:601px){
+ main p,main li{text-align:justify;-webkit-hyphens:auto;hyphens:auto;text-wrap:pretty}
+ main .lede,main .notice,main .legend,main .about,main .note,main .figcap,main .refs p,main td p,main td li,main th,main p.label,main .members li,main .chip,main .toc,main .fig-tile span,main .video p,main .pinbox p,main .pinbox li,main .presets{text-align:left;-webkit-hyphens:manual;hyphens:manual}
+}
+@media(min-width:601px){main .card p{text-align:left;-webkit-hyphens:manual;hyphens:manual}}

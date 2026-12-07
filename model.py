@@ -30,13 +30,13 @@ GATED={"Verification","Transparency","Appeal","Data route","Rollout"}
 AIUSE=lambda p: p["AI involvement"]!="Human only"
 SUG,AUTO="AI suggests, instructor decides","AI grades automatically (low-stakes)"
 X=[ # id, cond(p), effects, basis-placeholder
-("W1","AI involvement × Verification",lambda p:p["AI involvement"]==AUTO and p["Verification"]=="None",dict(Accuracy=-10,Accountability=-10)),
-("W2","AI involvement × Rubric",lambda p:p["AI involvement"] in(SUG,AUTO) and p["Rubric"]=="General criteria",dict(Accuracy=-5,Fairness=-10)),
-("W3a","Transparency × Appeal",lambda p:active("Appeal",p) and p["Transparency"]=="Full explanation" and p["Appeal"]=="Open appeal, human review",dict(Procedural=10)),
-("W3b","Transparency × Appeal",lambda p:active("Appeal",p) and p["Transparency"]=="No disclosure" and p["Appeal"]!="No appeal of AI grades",dict(Procedural=-5)),
-("W4a","Verification × Rollout",lambda p:active("Verification",p) and p["Rollout"]=="Every course at once" and p["Verification"]!="Spot-checks + bias audit with corrective review",dict(Fairness=-5)),
-("W4b","Verification × Rollout",lambda p:active("Verification",p) and p["Rollout"]=="One-term pilot" and p["Verification"]=="Spot-checks + bias audit with corrective review",dict(Fairness=5,Accountability=5)),
-("W6","AI involvement × Rollout",lambda p:p["AI involvement"]==AUTO and p["Rollout"]=="Every course at once",dict(Environment=-5)),
+("IR1","AI involvement × Verification",lambda p:p["AI involvement"]==AUTO and p["Verification"]=="None",dict(Accuracy=-10,Accountability=-10)),
+("IR2","AI involvement × Rubric",lambda p:p["AI involvement"] in(SUG,AUTO) and p["Rubric"]=="General criteria",dict(Accuracy=-5,Fairness=-10)),
+("IR3a","Transparency × Appeal",lambda p:active("Appeal",p) and p["Transparency"]=="Full explanation" and p["Appeal"]=="Open appeal, human review",dict(Procedural=10)),
+("IR3b","Transparency × Appeal",lambda p:active("Appeal",p) and p["Transparency"]=="No disclosure" and p["Appeal"]!="No appeal of AI grades",dict(Procedural=-5)),
+("IR4a","Verification × Rollout",lambda p:active("Verification",p) and p["Rollout"]=="Every course at once" and p["Verification"]!="Spot-checks + bias audit with corrective review",dict(Fairness=-5)),
+("IR4b","Verification × Rollout",lambda p:active("Verification",p) and p["Rollout"]=="One-term pilot" and p["Verification"]=="Spot-checks + bias audit with corrective review",dict(Fairness=5,Accountability=5)),
+("IR5","AI involvement × Rollout",lambda p:p["AI involvement"]==AUTO and p["Rollout"]=="Every course at once",dict(Environment=-5)),
 ]
 FB="AI feedback only, no grade"
 GRADE_ONLY={"Verification","Appeal"}   # no AI grade exists under feedback-only

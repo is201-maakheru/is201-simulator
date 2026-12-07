@@ -145,7 +145,7 @@
       const g = ds.reduce((a, c) => c[1] > a[1] ? c : a), l = ds.reduce((a, c) => c[1] < a[1] ? c : a);
       if (g[1] > 0 && l[1] < 0) t = `Against grading the same way without AI, this policy gains most in ${esc(lc(lab[g[0]]))} (${sign(g[1])}) and gives up most in ${esc(lc(lab[l[0]]))} (${sign(l[1])}). `;
       else if (l[1] < 0) t = `Against grading the same way without AI, this policy gains nothing and gives up most in ${esc(lc(lab[l[0]]))} (${sign(l[1])}). `;
-      else if (g[1] > 0) t = `Against grading the same way without AI, this policy gains most in ${esc(lc(lab[g[0]]))} (${sign(g[1])}) and gives up nothing under these draft weights. `;
+      else if (g[1] > 0) t = `Against grading the same way without AI, this policy gains most in ${esc(lc(lab[g[0]]))} (${sign(g[1])}) and gives up nothing under these weights. `;
       else t = "This policy scores the same as grading the same way without AI. ";
     } else {
       t = "With no AI, instructors keep every grading decision. ";
