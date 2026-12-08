@@ -37,6 +37,8 @@ X=[ # id, cond(p), effects, basis-placeholder
 ("IR4a","Verification × Rollout",lambda p:active("Verification",p) and p["Rollout"]=="Every course at once" and p["Verification"]!="Spot-checks + bias audit with corrective review",dict(Fairness=-5)),
 ("IR4b","Verification × Rollout",lambda p:active("Verification",p) and p["Rollout"]=="One-term pilot" and p["Verification"]=="Spot-checks + bias audit with corrective review",dict(Fairness=5,Accountability=5)),
 ("IR5","AI involvement × Rollout",lambda p:p["AI involvement"]==AUTO and p["Rollout"]=="Every course at once",dict(Environment=-5)),
+("IR6","AI involvement × Appeal",lambda p:p["AI involvement"]==AUTO and p["Appeal"]=="Open appeal, human review",dict(Accountability=5)),
+("IR7","Transparency × Data route",lambda p:AIUSE(p) and p["Transparency"]=="No disclosure" and p["Data route"]=="Named work to public AI",dict(Privacy=-5)),
 ]
 FB="AI feedback only, no grade"
 GRADE_ONLY={"Verification","Appeal"}   # no AI grade exists under feedback-only

@@ -272,6 +272,23 @@ X = {
   because="Automatic grading sets the intensity of AI use and rollout sets its scale; together, every grade in every course runs through AI inference, which has an energy cost.",
   evidence="Reasoned (Luccioni et al., 2024).", weight="Environment −5: group calibration, not a measured estimate.",
   concepts="SUS · C (scale)", assumption="None beyond the general model assumptions."),
+# v1.27 (draft for group review): IR6 and IR7
+"IR6": dict(short="Open appeal under automatic grading",
+  if_="AI grades automatically AND appeal is Open appeal, human review",
+  why="When AI sets the grade, an open appeal is the only point where a named person reviews it, so contested grades regain someone who can explain and correct them.",
+  because="Under automatic grading no person decides each grade, so a student's appeal is the only route to a human decision. An open appeal with human review gives contested grades a named reviewer with the authority to explain and correct them, the condition the automatic-grading card names for restoring answerability. Under AI suggests, the instructor already answers for each grade, so the appeal adds less to governance accountability and IR6 does not fire.",
+  evidence="Reasoned (NPC Advisory 2024-04, Sec. 2(B)(2)(a), on meaningful human intervention and contesting automated decisions; Kaminski & Urban, 2021, who argue for an individual right to contest AI decisions; Lyons et al., 2021, on contesting algorithmic decisions).",
+  weight="Governance accountability +5: small, because it restores answerability only for the grades students contest; uncontested automatic grades still have no named decision-maker.",
+  concepts="DR (accountability) · PJ · ALT (human review) · AIE (accountability, human oversight)",
+  assumption="Reviewers are independent of the AI's output and can change the grade, and students know the route exists. The open appeal's own effects (Procedural +15, Fairness +5) cover what students gain; IR6 covers only the university's ability to answer for contested grades."),
+"IR7": dict(short="Undisclosed sharing with a public AI tool",
+  if_="Transparency is No disclosure AND data route is Named work to public AI",
+  why="Named student work goes to a public AI tool and students are not told, so they cannot object to the sharing or ask what happens to their work.",
+  because="Students can use their data-subject rights, such as the rights to be informed, to object, to access and to erasure, only over processing they know about. Undisclosed sharing removes that control where the university has the least say over retention and reuse. Under a licensed service or pseudonymized submissions the university keeps more control, so non-disclosure matters less for privacy there.",
+  evidence="Reasoned from law (Data Privacy Act of 2012, RA 10173, Sec. 16, on the rights of data subjects; NPC Advisory 2024-04, Sec. 2(A), on transparency about AI processing). Supporting research: students' acceptance of learning analytics systems is linked to how those systems respect privacy principles (Ifenthaler & Schumacher, 2016), and students' privacy self-management depends on knowing how their data are used (Prinsloo & Slade, 2015).",
+  weight="Privacy −5: small. The public route's main privacy harm is already scored (−20); IR7 adds only the students' lost chance to act on their own data.",
+  concepts="DR (privacy, honesty) · FIP (openness, individual participation) · DPA (transparency) · ACM 1.6 · AIE (privacy, transparency)",
+  assumption="Students who were told about the sharing could act on it, for example by asking questions, objecting or requesting erasure; the size does not depend on how many would."),
 }
 
 decision_meta = {

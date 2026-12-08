@@ -28,7 +28,9 @@
     IR3b: function (p) { return isActive("Appeal", p) && p["Transparency"] === "No disclosure" && p["Appeal"] !== "No appeal of AI grades"; },
     IR4a: function (p) { return isActive("Verification", p) && p["Rollout"] === "Every course at once" && p["Verification"] !== "Spot-checks + bias audit with corrective review"; },
     IR4b: function (p) { return isActive("Verification", p) && p["Rollout"] === "One-term pilot" && p["Verification"] === "Spot-checks + bias audit with corrective review"; },
-    IR5: function (p) { return p["AI involvement"] === AUTO && p["Rollout"] === "Every course at once"; }
+    IR5: function (p) { return p["AI involvement"] === AUTO && p["Rollout"] === "Every course at once"; },
+    IR6: function (p) { return p["AI involvement"] === AUTO && p["Appeal"] === "Open appeal, human review"; },
+    IR7: function (p) { return isActive("Data route", p) && p["Transparency"] === "No disclosure" && p["Data route"] === "Named work to public AI"; }
   };
 
   function score(p) {

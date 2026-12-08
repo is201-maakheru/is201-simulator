@@ -1,4 +1,4 @@
-Who Grades the Grade? sensitivity log. Model release v1.16, run 2026-12-06, random seed 1. Weights unchanged since v1.4.
+Who Grades the Grade? sensitivity log. Model release v1.27 (draft, branch pao-changes), run 2026-12-08, random seed 1. IR6 and IR7 added; main-rule weights unchanged since v1.4.
 base {'High-automation configuration has the highest staff-workload score (lowest burden)': True, 'High-automation configuration has the lowest governance accountability': True, 'High-automation configuration has the lowest privacy and data protection': True, 'Feedback-only pilot configuration has the highest fairness to diverse writers': True, 'Assisted-review has a better staff-workload score than Human-grading': True}
 all Accuracy magnitudes -5: all hold
 all Accuracy magnitudes +5: all hold
@@ -16,5 +16,5 @@ all Environment magnitudes -5: all hold
 all Environment magnitudes +5: all hold
 removed: AI grades automatically Fairness -10, AI suggests Fairness -5, IR2 Fairness -10
 no AI fairness penalties: all hold
-non-zero values 79
-random +-5 on all 79 weights, 2000 runs; % of runs where claim fails: {'High-automation configuration has the highest staff-workload score (lowest burden)': 0.0, 'High-automation configuration has the lowest governance accountability': 0.0, 'High-automation configuration has the lowest privacy and data protection': 0.0, 'Feedback-only pilot configuration has the highest fairness to diverse writers': 42.2, 'Assisted-review has a better staff-workload score than Human-grading': 42.8}
+non-zero values 81
+random +-5 on all 81 weights, 2000 runs; % of runs where claim fails: {'High-automation configuration has the highest staff-workload score (lowest burden)': 0.0, 'High-automation configuration has the lowest governance accountability': 0.0, 'High-automation configuration has the lowest privacy and data protection': 0.0, 'Feedback-only pilot configuration has the highest fairness to diverse writers': 40.3, 'Assisted-review has a better staff-workload score than Human-grading': 40.0}
