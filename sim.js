@@ -7,6 +7,8 @@
   const sign = v => (v > 0 ? "+" : v < 0 ? "−" : "±") + Math.abs(v);
   const cls = v => (v > 0 ? "pos" : v < 0 ? "neg" : "");
   const lc = s => s.toLowerCase().replace(/\bai\b/g, "AI");
+  // Link to an interaction rule's card on the model page (rules.js opens the card from the hash)
+  const ruleHref = id => "model.html#rule-" + encodeURIComponent(id.toLowerCase());
   // Wording that depends on other choices (the rule and its weights are unchanged)
   const whyText = (d, o, st) => {
     const ai = st["AI involvement"];
@@ -34,13 +36,22 @@
   let state = start;
   try { const saved = JSON.parse(localStorage.getItem("wgg-policy") || "null"); if (saved && D.decisions.every(d => d.options.some(o => o.name === saved[d.name]))) state = saved; } catch (e) {}
 
+  // Interaction aura: an option glows when picking it would set off an interaction rule with the
+  // current choices; a chosen option is ringed while it is part of a rule that is firing now.
+  const IRX = Object.fromEntries(D.interactions.map(x => [x.id, x]));
+  const pairOf = id => IRX[id].pair.split(" × ");
+  const dir = ids => { const v = ids.flatMap(id => Object.values(IRX[id].effects)); return v.every(n => n > 0) ? "up" : v.every(n => n < 0) ? "down" : "mixed"; };
+  const glyph = { up: "+", down: "−", mixed: "±" };
+  const sayIR = id => { const x = IRX[id]; return `${x.id}, ${lc(x.short)} (${Object.entries(x.effects).map(([k, v]) => lab[k] + " " + sign(v)).join(", ")})`; };
+
   const form = document.getElementById("decisions");
-  form.innerHTML = D.decisions.map((d, i) => `
+  form.innerHTML = `<p class="auranote"><i class="sw sw-aura" aria-hidden="true"></i>A glowing option would set off an interaction rule with your current choices (+ raises scores, − lowers them). <i class="sw sw-ring" aria-hidden="true"></i>A ringed choice is part of a rule that is active now.</p>` +
+    D.decisions.map((d, i) => `
     <fieldset id="f${i}"><legend>${esc(d.name)}</legend>
       <p class="about">${esc(d.about)}</p>
       <p class="note" id="n${i}"></p>
       <div class="opts">${d.options.map((o, j) => `
-        <label><input type="radio" name="d${i}" id="d${i}o${j}" value="${esc(o.name)}"><span>${esc(o.name)}</span></label>`).join("")}
+        <label><input type="radio" name="d${i}" id="d${i}o${j}" value="${esc(o.name)}"><span>${esc(o.name)}</span><i class="irt" aria-hidden="true"></i><small class="vh"></small></label>`).join("")}
       </div>
     </fieldset>`).join("");
 
@@ -77,12 +88,30 @@
     try { localStorage.setItem("wgg-policy", JSON.stringify(state)); } catch (e) {}
     const r = M.score(state), b = M.baseline(state);
     const human = state["AI involvement"] === M.HUMAN;
+    const firing = new Set(r.fired);
 
     D.decisions.forEach((d, i) => {
       const on = M.isActive(d.name, state), fs = document.getElementById("f" + i);
       fs.classList.toggle("off", !on);
       document.getElementById("n" + i).textContent = on ? "" : (human ? "Not used: no AI is involved, so this decision does not apply." : "Not used: under AI feedback only there is no AI grade to check or appeal.");
-      d.options.forEach((o, j) => { const el = document.getElementById(`d${i}o${j}`); el.checked = state[d.name] === o.name; el.disabled = !on; });
+      d.options.forEach((o, j) => {
+        const el = document.getElementById(`d${i}o${j}`), picked = state[d.name] === o.name;
+        el.checked = picked; el.disabled = !on;
+        // Aura: rules this option would newly set off, or (if chosen) the firing rules it belongs to
+        const ids = !on ? [] : picked
+          ? r.fired.filter(id => pairOf(id).includes(d.name))
+          : M.score(Object.assign({}, state, { [d.name]: o.name })).fired.filter(id => !firing.has(id));
+        const mode = ids.length ? (picked ? "inix" : "aura") : "";
+        const lb = el.parentElement, t = lb.querySelector(".irt");
+        lb.classList.toggle("aura", mode === "aura");
+        lb.classList.toggle("inix", mode === "inix");
+        t.textContent = mode ? glyph[dir(ids)] : "";
+        t.dataset.d = mode ? dir(ids) : "";
+        const say = mode === "aura" ? `Picking this also sets off interaction ${ids.map(sayIR).join("; and ")}.`
+          : mode === "inix" ? `Part of interaction ${ids.map(sayIR).join("; and ")}, which is active now.` : "";
+        lb.querySelector(".vh").textContent = say ? " " + say : "";
+        if (say) lb.title = say; else lb.removeAttribute("title");
+      });
     });
 
     const pb = document.getElementById("pinbox");
@@ -114,7 +143,7 @@
       why.push(`<li><strong>${esc(d.name)}: ${esc(o.name)}.</strong> ${esc(whyText(d.name, o, state))}</li>`);
     });
     D.interactions.filter(x => r.fired.includes(x.id)).forEach(x => {
-      why.push(`<li><span class="ix">Interaction ${esc(x.id)}: ${esc(x.short)}.</span> ${esc(x.why)} (${Object.entries(x.effects).map(([k, v]) => esc(lab[k]) + " " + sign(v)).join(", ")})</li>`);
+      why.push(`<li><span class="ix"><a href="${ruleHref(x.id)}">Interaction ${esc(x.id)}: ${esc(x.short)}</a>.</span> ${esc(x.why)} (${Object.entries(x.effects).map(([k, v]) => esc(lab[k]) + " " + sign(v)).join(", ")})</li>`);
     });
     if (!r.fired.length) why.push(`<li>No interaction rules fired for this combination of choices.</li>`);
     document.getElementById("why").innerHTML = why.join("");
@@ -164,7 +193,7 @@
     const head = `<thead><tr><th>Rule</th>${IND.map(i => `<th class="num">${short[i.key]}</th>`).join("")}</tr></thead>`;
     const row = (name, e) => `<tr><td>${name}</td>${IND.map(i => { const v = e[i.key] || 0; return `<td class="num ${cls(v)}">${v ? sign(v) : ""}</td>`; }).join("")}</tr>`;
     const startRow = `<tr><td>Start</td>${IND.map(() => `<td class="num">50</td>`).join("")}</tr>`;
-    const body = r.steps.map(s => row(s.kind === "interaction" ? `<span class="ix">${esc(s.decision)}</span> ${esc(s.label)}` : `${esc(s.decision)}: ${esc(s.label)}`, s.effects)).join("");
+    const body = r.steps.map(s => row(s.kind === "interaction" ? `<span class="ix"><a href="${ruleHref(s.decision)}">${esc(s.decision)}</a></span> ${esc(s.label)}` : `${esc(s.decision)}: ${esc(s.label)}`, s.effects)).join("");
     const total = `<tr><th>Score (capped 0–100)</th>${IND.map(i => `<th class="num">${r.scores[i.key]}</th>`).join("")}</tr>`;
     document.getElementById("calc").innerHTML = head + "<tbody>" + startRow + body + total + "</tbody>";
   }

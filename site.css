@@ -216,3 +216,47 @@ header.site .wrap{justify-content:center}
  main .lede,main .notice,main .legend,main .about,main .note,main .figcap,main .refs p,main td p,main td li,main th,main p.label,main .members li,main .chip,main .toc,main .fig-tile span,main .video p,main .pinbox p,main .pinbox li,main .presets{text-align:left;-webkit-hyphens:manual;hyphens:manual}
 }
 @media(min-width:601px){main .card p{text-align:left;-webkit-hyphens:manual;hyphens:manual}}
+/* v1.27: rule cards open on click (one at a time per decision); "Show all" restores the full grid */
+.rtools{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin:8px 0 4px;font-size:14px;color:var(--ink-soft)}
+main .rtools{text-align:left}
+.rall{min-height:38px;padding:6px 14px;font-size:14px;border-radius:99px}
+.rpick{margin:4px 0 8px}
+.rchips{display:flex;flex-wrap:wrap;gap:8px}
+.rchip{min-height:44px;padding:9px 14px;border:1.5px solid var(--ap-line);border-radius:10px;background:#fff7f0;color:var(--ink);font-size:15px;font-weight:600;line-height:1.25;text-align:left}
+.rchip::after{content:"+";margin-left:10px;font-weight:800;color:var(--ink-soft)}
+.rchip:hover{background:#fff7f0;border-color:var(--ink-soft)}
+.rchip[aria-expanded=true],.rchip[aria-expanded=true]:hover{background:var(--ox);border-color:var(--ox);color:var(--on-ox)}
+.rchip[aria-expanded=true]::after{content:"−";color:var(--on-ox-soft)}
+.rchip b{margin-right:4px}
+.rchip:focus-visible{outline:3px solid var(--mark);outline-offset:2px}
+.rpanels .rule{margin-top:12px}
+.rpanels.all{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:16px;margin-top:12px}
+.rpanels.all .rule{margin-top:0;height:100%}
+@media print{.rslot[hidden]{display:block!important;content-visibility:visible!important}.rchips,.rtools{display:none}}
+/* v1.27: links between pages. Fired interactions link to their rule card; concept codes link to section 6 */
+.ix a{color:inherit;text-decoration-thickness:1px}
+.ccode{font-weight:700;text-decoration-style:dotted;text-decoration-thickness:1.5px}
+.ccode:hover{text-decoration-style:solid}
+#ctable tr:target td{background:var(--ap-mid)}
+#ctable tr:target td:first-child{box-shadow:inset 4px 0 0 var(--mark)}
+/* v1.27: interaction aura. An option that would set off an interaction rule glows in the marking-pen
+   orange; a chosen option that is part of a firing rule is ringed. The corner mark gives the direction. */
+.opts span{transition:box-shadow .3s ease}
+.opts label.aura>span{box-shadow:0 0 0 2px rgba(224,122,53,.7),0 0 16px 4px rgba(224,122,53,.55);animation:aura-bloom .9s ease-out,aura-breathe 2.2s ease-in-out .9s 2}
+.opts label.inix>span{outline:2px dashed var(--mark);outline-offset:3px}
+.opts label.inix>input:focus-visible+span{outline:3px solid var(--mark);outline-offset:2px}
+@keyframes aura-bloom{
+  0%{box-shadow:0 0 0 0 rgba(224,122,53,0),0 0 0 0 rgba(224,122,53,0)}
+  40%{box-shadow:0 0 0 4px rgba(224,122,53,.8),0 0 30px 11px rgba(224,122,53,.6)}
+  100%{box-shadow:0 0 0 2px rgba(224,122,53,.7),0 0 16px 4px rgba(224,122,53,.55)}}
+@keyframes aura-breathe{50%{box-shadow:0 0 0 3px rgba(224,122,53,.75),0 0 24px 8px rgba(224,122,53,.6)}}
+.irt{position:absolute;top:-9px;right:-9px;display:none;place-items:center;width:21px;height:21px;border-radius:50%;background:#fff7f0;border:1.5px solid var(--ox);color:var(--ox);font:800 14px/1 "Libre Franklin",system-ui,sans-serif;pointer-events:none}
+.opts label.aura .irt,.opts label.inix .irt{display:grid}
+.irt[data-d=down]{border-color:var(--neg);color:var(--neg)}
+.irt[data-d=mixed]{border-color:var(--mark);color:#8a4a1a}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.auranote{font-size:14px;line-height:1.55;color:var(--on-ox-soft);margin:0 0 14px;max-width:none;text-align:left;-webkit-hyphens:manual;hyphens:manual}
+.sw{display:inline-block;width:26px;height:15px;border-radius:5px;vertical-align:-2px;margin-right:8px}
+.sw-aura{background:#fff7f0;box-shadow:0 0 0 2px rgba(224,122,53,.7),0 0 10px 3px rgba(224,122,53,.65)}
+.sw-ring{background:var(--ox);border:1.5px solid var(--ap-line);outline:2px dashed var(--mark);outline-offset:2px;margin-left:6px}
+@media(prefers-reduced-motion:reduce){.opts span{transition:none}.opts label.aura>span{animation:none}}
