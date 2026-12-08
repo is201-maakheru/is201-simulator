@@ -55,10 +55,11 @@
       </div>
     </fieldset>`).join("");
 
-  document.getElementById("presets").innerHTML = Object.keys(D.presets).map(n => `<button type="button" data-p="${esc(n)}">${esc(n)}</button>`).join("");
+  // Example policies. render() marks the one that matches the current choices as pressed.
+  document.getElementById("presets").innerHTML = Object.keys(D.presets).map(n => `<button type="button" data-p="${esc(n)}" aria-pressed="false"><i class="pk" aria-hidden="true"></i>${esc(n)}</button>`).join("");
   document.getElementById("presets").addEventListener("click", e => {
-    const n = e.target.getAttribute("data-p"); if (!n) return;
-    state = JSON.parse(JSON.stringify(D.presets[n])); render();
+    const b = e.target.closest("button[data-p]"); if (!b) return;
+    state = JSON.parse(JSON.stringify(D.presets[b.dataset.p])); render();
   });
   form.addEventListener("change", e => {
     const i = +e.target.name.slice(1); state[D.decisions[i].name] = e.target.value; render();
@@ -75,7 +76,10 @@
 
   // Pin a setup to compare: keeps a snapshot of one policy's scores beside the current one
   let pinned = null;
-  const presetName = st => Object.keys(D.presets).find(n => D.decisions.every(d => !M.isActive(d.name, st) || D.presets[n][d.name] === st[d.name]) && D.presets[n]["AI involvement"] === st["AI involvement"]) || "your custom setup";
+  // The example policy the current choices match, if any. Choices that do not apply are ignored,
+  // because settings that differ only in those are the same policy.
+  const matchPreset = st => Object.keys(D.presets).find(n => D.decisions.every(d => !M.isActive(d.name, st) || D.presets[n][d.name] === st[d.name]));
+  const presetName = st => matchPreset(st) || "your custom setup";
   document.getElementById("pin").addEventListener("click", () => {
     pinned = { name: presetName(state), scores: M.score(state).scores };
     document.getElementById("unpin").hidden = false; render();
@@ -89,6 +93,10 @@
     const r = M.score(state), b = M.baseline(state);
     const human = state["AI involvement"] === M.HUMAN;
     const firing = new Set(r.fired);
+
+    // The matching example stays pressed; changing any option that applies clears it
+    const cur = matchPreset(state);
+    document.querySelectorAll("#presets button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.p === cur)));
 
     D.decisions.forEach((d, i) => {
       const on = M.isActive(d.name, state), fs = document.getElementById("f" + i);

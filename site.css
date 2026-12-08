@@ -260,3 +260,11 @@ main .rtools{text-align:left}
 .sw-aura{background:#fff7f0;box-shadow:0 0 0 2px rgba(224,122,53,.7),0 0 10px 3px rgba(224,122,53,.65)}
 .sw-ring{background:var(--ox);border:1.5px solid var(--ap-line);outline:2px dashed var(--mark);outline-offset:2px;margin-left:6px}
 @media(prefers-reduced-motion:reduce){.opts span{transition:none}.opts label.aura>span{animation:none}}
+/* v1.27: the example policy that matches the current choices stays pressed (apricot fill and a tick);
+   changing any option that applies clears it. Pressed padding is trimmed so the tick adds no width:
+   9 + 7 (tick) + 6 (gap) + 10 = 16 + 16, so the row never rewraps when the highlight moves. */
+.presets button{transition:background-color .18s ease,color .18s ease}
+.presets .pk{display:none}
+.presets button[aria-pressed=true],.presets button[aria-pressed=true]:hover{background:var(--ap);color:var(--ox);padding-inline:9px 10px}
+.presets button[aria-pressed=true] .pk{display:block;flex:none;width:7px;height:12px;margin:-3px 6px 0 0;border:solid currentColor;border-width:0 2.5px 2.5px 0;transform:rotate(45deg)}
+@media(prefers-reduced-motion:reduce){.presets button{transition:none}}
