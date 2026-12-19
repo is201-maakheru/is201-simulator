@@ -8,7 +8,7 @@ Plain HTML, CSS and JavaScript; no build step.
 
 To publish: put these files at the root of a public GitHub repository and turn on GitHub Pages (Settings → Pages → Deploy from branch → main / root).
 
-- All files sit at the top level of the repository: four pages, `site.css`, four scripts and the Python model.
+- All files sit at the top level of the repository: four pages, `site.css`, four scripts, the tab icons (`favicon.svg`, `favicon-32.png`, `apple-touch-icon.png`) and the Python model.
 - `data.js` is generated from `model.py` by `site_data.py`; edit weights in `model.py`, then regenerate.
 - `model.js` is the scoring engine; it was checked against the Python model on all 3,888 settings with zero mismatches.
 - All scores are hypothetical calibration values.

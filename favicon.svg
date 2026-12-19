@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- Tab icon: simplified version of the Home page illustration (graded page + question-mark badge) -->
+  <defs><linearGradient id="pg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FDEBDB"/><stop offset="1" stop-color="#F9D2B0"/></linearGradient></defs>
+  <rect width="64" height="64" rx="14" fill="#2b0b0e"/>
+  <rect x="9" y="13" width="34" height="44" rx="3" fill="#6e2a30" transform="rotate(-7 26 35)"/>
+  <g transform="rotate(3 31 34)">
+    <rect x="13" y="11" width="37" height="46" rx="3" fill="url(#pg)"/>
+    <line x1="19" y1="11" x2="19" y2="57" stroke="#c98a6a" stroke-width="1"/>
+    <g fill="#5b2a26">
+      <rect x="22" y="22" width="16" height="3" rx="1.5"/>
+      <rect x="22" y="29" width="22" height="3" rx="1.5"/>
+      <rect x="22" y="36" width="18" height="3" rx="1.5"/>
+    </g>
+    <rect x="22" y="44" width="21" height="7" rx="2" fill="#4A0F14"/>
+    <rect x="25" y="46.6" width="15" height="1.8" rx=".9" fill="#F6B27A"/>
+  </g>
+  <circle cx="46.5" cy="20.5" r="17" fill="#1c0507" opacity=".45"/>
+  <circle cx="45" cy="19" r="17" fill="#FDEBDB"/>
+  <circle cx="45" cy="19" r="13.6" fill="none" stroke="#4A0F14" stroke-width="3" stroke-dasharray="76 9.5" transform="rotate(-70 45 19)"/>
+  <path d="M40.1 15.4 A5.1 5.1 0 1 1 47.6 19.9 C45.9 20.9 45 21.9 45 23.9" fill="none" stroke="#4A0F14" stroke-width="3.8" stroke-linecap="round"/>
+  <circle cx="45" cy="28.8" r="2.3" fill="#4A0F14"/>
+</svg>
